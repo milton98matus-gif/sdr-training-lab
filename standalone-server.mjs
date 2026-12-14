@@ -3,6 +3,7 @@ if (!globalThis.crypto) globalThis.crypto = crypto;
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { handleTrainingRequest } from '../lib/training-service.mjs';
 import { createDatabase, SEEDED_ACCOUNTS } from './db.mjs';
@@ -274,8 +275,15 @@ export function createServer({ db, ownerEmail = OWNER_EMAIL, adminEmails = ADMIN
             res.end();
             return;
           }
-          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-          res.end(renderLoginPage());
+          const loginHtml = renderLoginPage();
+          const acceptEnc = String(req.headers['accept-encoding'] || '');
+          if (/\bgzip\b/i.test(acceptEnc)) {
+            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Encoding': 'gzip', 'Vary': 'Accept-Encoding' });
+            res.end(zlib.gzipSync(Buffer.from(loginHtml, 'utf-8'), { level: 6 }));
+          } else {
+            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+            res.end(loginHtml);
+          }
           return;
         }
       }
@@ -516,9 +524,18 @@ export function createServer({ db, ownerEmail = OWNER_EMAIL, adminEmails = ADMIN
           headers[k] = v;
         }
 
-        res.writeHead(webResponse.status, headers);
         const resText = await webResponse.text();
-        res.end(resText);
+        const acceptEnc = String(req.headers['accept-encoding'] || '');
+        if (resText.length > 512 && /\bgzip\b/i.test(acceptEnc) && !headers['content-encoding']) {
+          delete headers['content-length'];
+          headers['Content-Encoding'] = 'gzip';
+          headers['Vary'] = 'Accept-Encoding';
+          res.writeHead(webResponse.status, headers);
+          res.end(zlib.gzipSync(Buffer.from(resText, 'utf-8'), { level: 6 }));
+        } else {
+          res.writeHead(webResponse.status, headers);
+          res.end(resText);
+        }
         if (['POST', 'PUT', 'DELETE'].includes(req.method) && webResponse.status >= 200 && webResponse.status < 300) {
           scheduleCloudSync(database, 3000);
         }
@@ -544,15 +561,47 @@ export function createServer({ db, ownerEmail = OWNER_EMAIL, adminEmails = ADMIN
         }
       }
 
-      if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
-        const ext = path.extname(fullPath).toLowerCase();
-        const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-        res.writeHead(200, {
-          'Content-Type': contentType,
-          'Cache-Control': ext === '.html' ? 'private, no-store' : (ext === '.js' || ext === '.css' ? 'no-cache, must-revalidate' : 'public, max-age=3600')
-        });
-        fs.createReadStream(fullPath).pipe(res);
-        return;
+      if (fs.existsSync(fullPath)) {
+        const stat = fs.statSync(fullPath);
+        if (stat.isFile()) {
+          const ext = path.extname(fullPath).toLowerCase();
+          const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+          const hasVersion = (req.url || '').includes('?v=');
+          const cacheControl = ext === '.html'
+            ? 'private, no-store'
+            : ((ext === '.js' || ext === '.css')
+                ? (hasVersion ? 'public, max-age=604800, immutable' : 'public, max-age=3600')
+                : 'public, max-age=86400');
+
+          const headers = {
+            'Content-Type': contentType,
+            'Cache-Control': cacheControl,
+          };
+
+          if (ext !== '.html') {
+            const etag = `"${stat.size}-${Math.floor(stat.mtimeMs)}"`;
+            headers['ETag'] = etag;
+            if (req.headers['if-none-match'] === etag) {
+              res.writeHead(304, headers);
+              res.end();
+              return;
+            }
+          }
+
+          const compressible = ext === '.html' || ext === '.css' || ext === '.js' || ext === '.mjs' || ext === '.json' || ext === '.svg';
+          const acceptEncoding = String(req.headers['accept-encoding'] || '');
+          if (compressible && /gzip/i.test(acceptEncoding)) {
+            headers['Content-Encoding'] = 'gzip';
+            headers['Vary'] = 'Accept-Encoding';
+            res.writeHead(200, headers);
+            fs.createReadStream(fullPath).pipe(zlib.createGzip({ level: 6 })).pipe(res);
+            return;
+          }
+
+          res.writeHead(200, headers);
+          fs.createReadStream(fullPath).pipe(res);
+          return;
+        }
       }
 
       // SPA Fallback: check authentication before serving index.html
@@ -565,7 +614,16 @@ export function createServer({ db, ownerEmail = OWNER_EMAIL, adminEmails = ADMIN
 
       const indexPath = path.join(PUBLIC_DIR, 'index.html');
       if (fs.existsSync(indexPath)) {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store' });
+        const acceptEncoding = String(req.headers['accept-encoding'] || '');
+        const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store' };
+        if (/gzip/i.test(acceptEncoding)) {
+          headers['Content-Encoding'] = 'gzip';
+          headers['Vary'] = 'Accept-Encoding';
+          res.writeHead(200, headers);
+          fs.createReadStream(indexPath).pipe(zlib.createGzip({ level: 6 })).pipe(res);
+          return;
+        }
+        res.writeHead(200, headers);
         fs.createReadStream(indexPath).pipe(res);
         return;
       }
