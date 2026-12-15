@@ -1230,7 +1230,7 @@ const Reporting = (() => {
         if (card) card.style.display = 'block';
         const copyText = document.getElementById('cu-copy-text');
         if (copyText) {
-          copyText.value = `Hi ${name},\nYour L&D-SDRlab account is ready:\nPortal URL: ${window.location.origin}/\nEmail: ${email}\nPassword: ${password}\nAssigned MSP: ${res.user?.msp || 'Pending Confirmation'}`;
+          copyText.value = `Hi ${name},\nYour MSP Lab account is ready:\nPortal URL: ${window.location.origin}/\nEmail: ${email}\nPassword: ${password}\nAssigned MSP: ${res.user?.msp || 'Pending Confirmation'}`;
         }
         if (btn) btn.style.display = 'none';
         admin();
@@ -1294,7 +1294,7 @@ const Reporting = (() => {
         if (card) card.style.display = 'block';
         const copyText = document.getElementById('reset-pwd-copy-text');
         if (copyText) {
-          copyText.value = `Hi,\nYour L&D-SDRlab password has been reset:\nPortal URL: ${window.location.origin}/\nNew Password: ${newPassword}`;
+          copyText.value = `Hi,\nYour MSP Lab password has been reset:\nPortal URL: ${window.location.origin}/\nNew Password: ${newPassword}`;
         }
         if (btn) btn.style.display = 'none';
         admin();

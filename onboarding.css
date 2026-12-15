@@ -10,3 +10,20 @@
 @media(max-width:600px){.sidebar nav{scrollbar-width:none}.sidebar nav::-webkit-scrollbar{display:none}}
 
 .sidebar{scrollbar-width:none}.sidebar::-webkit-scrollbar{display:none}
+
+/* Digestible & interactive lesson cards */
+.ob-card-summary{font-size:13.5px;font-weight:600;color:#2c3a27;line-height:1.65;margin:10px 0 12px}
+.ob-points{margin:10px 0 14px;padding-left:18px;display:grid;gap:8px}
+.ob-points li{font-size:12.8px;line-height:1.65;color:#526149}
+.ob-points li strong{color:#233120}
+.ob-callout{background:#f3f6ed;border-left:3px solid #6e8f4e;padding:11px 14px;border-radius:6px;margin:12px 0 4px;font-size:12.5px;line-height:1.6;color:#35472b}
+.ob-callout small{display:block;font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#5c7b3e;font-weight:700;margin-bottom:4px}
+.ob-quick-check{margin-top:14px;padding:12px 14px;background:#faf8f3;border:1px solid #e5dfd1;border-radius:9px}
+.ob-quick-check>small{display:block;font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#9d684d;font-weight:700;margin-bottom:5px}
+.ob-quick-check>p{font-size:12.5px;font-weight:600;color:#3e3528;line-height:1.5;margin:0 0 9px}
+.ob-qc-options{display:grid;gap:6px}
+.ob-qc-btn{text-align:left;padding:8px 11px;border:1px solid #d9d4c7;border-radius:7px;background:#fff;font-size:12px;line-height:1.45;color:#3c4635;cursor:pointer;transition:border-color .15s,background .15s}
+.ob-qc-btn:hover{border-color:#9eb386;background:#f7faf3}
+.ob-qc-btn.is-correct{border-color:#5d833e;background:#eef5e6;color:#2f4a1d;font-weight:600}
+.ob-qc-btn.is-wrong{border-color:#c97352;background:#fdf1eb;color:#7c3a20}
+.ob-qc-feedback{margin-top:8px;font-size:12px;line-height:1.55;color:#4a5841;padding:8px 10px;border-radius:6px;background:#fff;border:1px solid #e5dfd1}
