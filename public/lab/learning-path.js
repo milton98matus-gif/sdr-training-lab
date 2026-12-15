@@ -117,7 +117,7 @@ const LearningPath = (() => {
   const tourSteps=[
     {title:'Make this your learning profile.',body:'Use your real first and last name, and select your MSP or Not assigned yet. Your training administrator confirms the assignment. Your records stay linked to your signed-in account.',icon:'book',label:'My profile → Name · MSP · Account'},
     {title:'Start with one clear next step.',body:'Start here shows the next lesson or submission in your route. Use Find my starting point for a recommended focus; all required onboarding stays available.',icon:'book',label:'Start here → Continue learning'},
-    {title:'Learn it. See it. Try it.',body:'Lessons separate a short explanation, a worked example and your own decisions. Open the service map or glossary whenever a concept needs clarification.',icon:'cloud',label:'MSP Foundations → Learn · Example · Practice'},
+    {title:'Learn it. See it. Try it.',body:'Lessons separate a short explanation, a worked example and your own decisions. Open the service map or glossary whenever a concept needs clarification.',icon:'cloud',label:'Foundations → Learn · Example · Practice'},
     {title:'Use the context to choose.',body:'Practice lab lets you compare a response or opportunity path. Context practice changes the signals behind the same objection. Call Lab follows a complete conversation.',icon:'phone',label:'Read → Choose → Understand why'},
     {title:'Submit work and use the feedback.',body:'Written drafts stay in your browser until you submit. Read the available feedback and use one concrete adjustment in your next attempt. Training record shows submitted work and portal timing. Your administrator reviews readiness for supervised calls.',icon:'check',label:'Submit → Review feedback → Apply it'}
   ];

@@ -41,7 +41,7 @@ const OWNER_EMAIL = process.env.TRAINING_OWNER_EMAIL || 'milton98matus@gmail.com
 const ADMIN_EMAILS = process.env.TRAINING_ADMIN_EMAILS || '["atrisko@osrmanage.com","tmcneil@osrmanage.com","arogers@osrmanage.com","rrogers@osrmanage.com","salvarez@osrmanage.com"]';
 const DB_PATH = process.env.DATABASE_PATH || ':memory:';
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
-const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'SDR Lab <onboarding@resend.dev>';
+const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'MSP Lab <onboarding@resend.dev>';
 
 async function sendEmailViaResend({ to, subject, html, text }) {
   if (!RESEND_API_KEY) return false;
@@ -91,7 +91,7 @@ export function renderLoginPage(error = '') {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sign In · L&D-SDRlab · OSR Manage</title>
+  <title>Sign In · MSP Lab · OSR Manage</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background-color: #0b1730; color: #f0f4f8; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
@@ -148,7 +148,7 @@ export function renderLoginPage(error = '') {
           <label for="pwd-password">Password</label>
           <input type="password" id="pwd-password" required placeholder="••••••••••••" autocomplete="current-password">
         </div>
-        <button type="submit" id="btn-login-pwd" class="btn btn-primary">Sign In to SDR Lab</button>
+        <button type="submit" id="btn-login-pwd" class="btn btn-primary">Sign In to MSP Lab</button>
       </form>
       <div class="footer-links">
         <a class="text-link" onclick="toggleResetForm(true)">Forgot your password? Request assistance</a>
@@ -220,7 +220,7 @@ export function renderLoginPage(error = '') {
       } catch (err) {
         showMsg(err.message, true);
         btn.disabled = false;
-        btn.textContent = 'Sign In to SDR Lab';
+        btn.textContent = 'Sign In to MSP Lab';
       }
     }
 
@@ -275,8 +275,15 @@ export function createServer({ db, ownerEmail = OWNER_EMAIL, adminEmails = ADMIN
             res.end();
             return;
           }
-          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-          res.end(renderLoginPage());
+          const loginHtml = renderLoginPage();
+          const acceptEnc = String(req.headers['accept-encoding'] || '');
+          if (/\bgzip\b/i.test(acceptEnc)) {
+            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Encoding': 'gzip', 'Vary': 'Accept-Encoding' });
+            res.end(zlib.gzipSync(Buffer.from(loginHtml, 'utf-8'), { level: 6 }));
+          } else {
+            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+            res.end(loginHtml);
+          }
           return;
         }
       }
@@ -415,7 +422,7 @@ export function createServer({ db, ownerEmail = OWNER_EMAIL, adminEmails = ADMIN
         await database.prepare('UPDATE training_user_credentials SET verification_code = ?, verification_code_expires = ? WHERE user_id = ?').bind(code, expires, creds.user_id).run();
 
         console.log(`\n==================================================`);
-        console.log(`[SDRlab Auth] Código de acceso para ${email}: ${code}`);
+        console.log(`[MSP Lab Auth] Código de acceso para ${email}: ${code}`);
         console.log(`Válido durante 15 minutos (Expira: ${new Date(expires).toLocaleTimeString()})`);
         console.log(`==================================================\n`);
 
@@ -426,7 +433,7 @@ export function createServer({ db, ownerEmail = OWNER_EMAIL, adminEmails = ADMIN
             subject: 'Tu código de acceso a SDR Training Lab',
             html: `
               <div style="font-family:sans-serif;max-width:500px;margin:auto;padding:24px;border:1px solid #e2e8f0;border-radius:10px;">
-                <h2 style="color:#0b1730;margin-top:0;">SDR Lab · Código de Acceso</h2>
+                <h2 style="color:#0b1730;margin-top:0;">MSP Lab · Código de Acceso</h2>
                 <p style="color:#475569;font-size:15px;">Hola ${creds.display_name},</p>
                 <p style="color:#475569;font-size:15px;">Tu código de verificación de 6 dígitos para acceder a la plataforma es:</p>
                 <div style="text-align:center;padding:16px;background:#0b1730;border-radius:8px;margin:20px 0;">
@@ -517,9 +524,18 @@ export function createServer({ db, ownerEmail = OWNER_EMAIL, adminEmails = ADMIN
           headers[k] = v;
         }
 
-        res.writeHead(webResponse.status, headers);
         const resText = await webResponse.text();
-        res.end(resText);
+        const acceptEnc = String(req.headers['accept-encoding'] || '');
+        if (resText.length > 512 && /\bgzip\b/i.test(acceptEnc) && !headers['content-encoding']) {
+          delete headers['content-length'];
+          headers['Content-Encoding'] = 'gzip';
+          headers['Vary'] = 'Accept-Encoding';
+          res.writeHead(webResponse.status, headers);
+          res.end(zlib.gzipSync(Buffer.from(resText, 'utf-8'), { level: 6 }));
+        } else {
+          res.writeHead(webResponse.status, headers);
+          res.end(resText);
+        }
         if (['POST', 'PUT', 'DELETE'].includes(req.method) && webResponse.status >= 200 && webResponse.status < 300) {
           scheduleCloudSync(database, 3000);
         }
