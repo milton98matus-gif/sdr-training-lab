@@ -535,6 +535,37 @@ add(85,'Objections','“We’re all set.” — Vendor tenure & AI security audi
  'Your current provider is definitely missing AI threats. Let’s book a meeting this week.',
  'Acknowledging “We’re all set” and asking vendor tenure (2–3+ years) plus a 3rd-party IT audit for AI security issues opens a non-confrontational value conversation.',
  'Do not accept the reflex brush-off immediately or attack their current vendor without evidence.',['objection','ced','renewal-window']);
+
+add(86,'Positioning','Hiring another internal IT tech (Wingman)','Internal IT Manager mentions they have an open requisition to add headcount.','We’re actually in the process of hiring another IT person right now.','continue',
+ 'That’s helpful context. Many internal IT leads use us as a wingman to absorb repetitive tickets and after-hours coverage for a predictable fee—often offsetting a new hire so you can put that budget toward projects. Would a quick look at that be useful?',
+ 'You should cancel the hire and outsource your whole IT department to us instead.',
+ 'If you are hiring, you definitely cannot afford an MSP.',
+ 'An open IT requisition is a prime Co-Managed / Wingman opening: predictable spend without salary, commission, or benefits, freeing budget without threatening internal IT.',
+ 'Never imply you want to replace the internal person or team.',['co-managed','overflow','cost-efficiency']);
+add(87,'Discovery','Blocks of Time (BoT) burn rate','Prospect pre-buys 20-hour Blocks of Time for $2,900 whenever they run out.','We buy 20-hour Blocks of Time for $2,900 and call them when we need help.','continue',
+ 'Got it. How many blocks do you have left right now, and on average how many hours do you burn through each month?',
+ 'Blocks of Time are terrible—you are wasting money on drive time.',
+ 'Let’s book a meeting so we can sell you a 40-hour block instead.',
+ 'Asking remaining blocks and monthly burn rate uncovers urgency, upfront capital drag, and minimum/travel billing without attacking their setup.',
+ 'Do not invent their monthly spend or quote a replacement price.',['blocks-of-time','discovery','apples-to-apples']);
+add(88,'Objections','Active contract with zero stated pain (Out-Clause restraint)','Prospect is 14 months into a 3-year contract and explicitly says they are happy.','We’re 14 months into a 3-year contract and honestly everything has been running smoothly.','nurture',
+ 'Glad to hear it’s running smoothly. When do you normally start reviewing vendors ahead of renewal, and would you be open to staying in touch around that window?',
+ 'Every MSP contract has a 30- to 90-day out clause—you should check yours so you can switch now.',
+ 'You’re locked in for 22 more months, so I’ll close your file permanently.',
+ 'When a prospect reports no issues and is >6 months from CED, do not push an out clause. Capture the review window and permission for future follow-up.',
+ 'Only ask about a 30/60/90-day out clause when the prospect has already shared real dissatisfaction or pain.',['ced','renewal-window','nurture']);
+add(89,'Positioning','Translating IT downtime into industry currency','Law firm Office Manager likes the proposal, but senior partners have not approved it.','Our servers freeze sometimes, and the partners still haven’t signed off on upgrading IT.','continue',
+ 'When a paralegal’s system freezes and they have to step away until IT fixes it, what does that lost billable time look like for the partners?',
+ 'Tell the partners their hardware is old and they will get hacked.',
+ 'Offer a 20% discount if they sign this week.',
+ 'Translating technical downtime into the buyer’s specific money metric—billable hours for a law firm—helps decision-makers act.',
+ 'Do not offer unauthorized discounts or use scare tactics.',['positioning','pain-point','dm']);
+add(90,'Next steps','LinkedIn connection accepted — First DM','Prospect accepted your personalized LinkedIn connection request earlier today.','Notification: Operations Director accepted your invitation to connect.','continue',
+ 'Hi [Name] — thanks for connecting! Noticed your team is expanding this year. Would you be open to a brief 15-minute intro call next week to learn about your business and see if we could ever be a helpful IT resource?',
+ 'Send a 200-word brochure listing every managed IT service, SLA tier, and pricing option.',
+ 'Send three follow-up messages the same afternoon asking for a 45-minute demo.',
+ 'After a connection is accepted, keep the first DM under 50 words, reference a specific observation, and ask for openness to a short intro call.',
+ 'Never dump a long canned pitch or demand calendar time immediately upon connecting.',['cta','permission','active-listening']);
 function follow(n,line,action,good,near,bad,evidence,limit){
  const p=CASES.find(c=>c.number===n);
  const options=[{text:good,scores:[2,2,2,2],why:evidence},{text:near,scores:n===25?[2,1,1,0]:[0,0,0,0],why:`This does not follow the new evidence. ${evidence}`},{text:bad,scores:[0,0,0,0],why:limit}];

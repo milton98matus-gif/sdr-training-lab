@@ -27,3 +27,36 @@
 .ob-qc-btn.is-correct{border-color:#5d833e;background:#eef5e6;color:#2f4a1d;font-weight:600}
 .ob-qc-btn.is-wrong{border-color:#c97352;background:#fdf1eb;color:#7c3a20}
 .ob-qc-feedback{margin-top:8px;font-size:12px;line-height:1.55;color:#4a5841;padding:8px 10px;border-radius:6px;background:#fff;border:1px solid #e5dfd1}
+
+/* Guided narrative flow for lessons & Foundations topic roadmap */
+.ob-why-banner{background:#eef3ea;border:1px solid #d1dec7;border-left:4px solid #5d833e;border-radius:10px;padding:16px 20px;margin:0 0 22px}
+.ob-why-banner small{display:block;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#4f7234;font-weight:700;margin-bottom:5px}
+.ob-why-banner p{margin:0;font-size:13.5px;line-height:1.65;color:#273620}
+.ob-lesson-flow{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+.ob-lesson-flow .content-card{padding:24px 26px}
+.ob-lesson-flow h2{font-size:19px;margin:8px 0 10px;line-height:1.35}
+.ob-explain{font-size:13.8px;line-height:1.75;color:#3c4a36;margin:0 0 14px}
+.ob-example-box{background:#f8f6f0;border:1px solid #e4decb;border-radius:9px;padding:14px 16px;margin:12px 0;display:grid;gap:8px}
+.ob-example-box small{font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#9b6547;font-weight:700}
+.ob-example-line{font-size:13px;line-height:1.6;color:#333d2e}
+.ob-example-line.bad{color:#7d3b22;background:#fdf2ec;padding:8px 10px;border-radius:6px;border-left:3px solid #c97352}
+.ob-example-line.good{color:#29441a;background:#eef5e6;padding:8px 10px;border-radius:6px;border-left:3px solid #5d833e}
+.ob-topic-why{font-size:12.5px;line-height:1.6;color:#54644b;background:#f5f7f1;border-radius:8px;padding:10px 14px;margin:6px 0 14px;border-left:3px solid #8ea874}
+.ob-roadmap-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}
+.ob-roadmap-step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ob-roadmap-step span{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#9d684d;margin-bottom:4px}
+.ob-roadmap-step strong{display:block;font-size:14px;color:#22301f;margin-bottom:5px}
+.ob-roadmap-step p{margin:0;font-size:12px;line-height:1.55;color:#62705a}
+@media(max-width:850px){.ob-roadmap-strip{grid-template-columns:1fr}}
+
+/* Visual LinkedIn Profile Mockup */
+.ob-li-mockup{border:1px solid #d5dce4;border-radius:10px;overflow:hidden;background:#fff;margin:14px 0;box-shadow:0 2px 10px rgba(15,32,54,.05)}
+.ob-li-banner{height:58px;background:linear-gradient(135deg,#122d46 0%,#1d4b6f 60%,#4f7a38 100%);display:flex;align-items:center;justify-content:flex-end;padding:0 16px;color:#fff;font-size:11px;font-weight:700;letter-spacing:.8px}
+.ob-li-body{padding:0 18px 16px;position:relative}
+.ob-li-avatar{width:54px;height:54px;border-radius:50%;background:#eef3ea;border:3px solid #fff;display:grid;place-items:center;font-weight:700;color:#17394f;font-size:16px;margin-top:-27px;margin-bottom:8px}
+.ob-li-name{font-size:15px;font-weight:700;color:#19232d;margin:0}
+.ob-li-headline{font-size:12.5px;color:#2e3d4c;margin:3px 0 8px;line-height:1.45}
+.ob-li-meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11px;color:#4a6073;padding-bottom:10px;border-bottom:1px solid #e7edf2;margin-bottom:10px}
+.ob-li-meta span{background:#f2f6f9;padding:3px 8px;border-radius:5px}
+.ob-li-section{font-size:12px;line-height:1.55;color:#394635;margin-top:8px}
+.ob-li-section strong{display:block;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:#5c7b3e;margin-bottom:3px}

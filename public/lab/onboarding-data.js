@@ -8,62 +8,51 @@ const ONBOARDING={
       "subtitle": "How GSD Staffing, OSR Manage, and client MSPs work together—and where SDRs & BDRs fit.",
       "cards": [
         {
-          "title": "OSR Manage: The Sales Engine",
-          "summary": "Osprey Strategic Research (OSR) builds and manages outbound sales systems for IT Managed Service Providers.",
+          "title": "1. Who OSR Manage and GSD Staffing Are",
+          "explain": "Think of OSR and GSD as sister companies that power your role from two different angles. OSR Manage (Osprey Strategic Research) is the sales-management and training engine—they recruit, coach, and build outbound sales systems for IT companies (MSPs). GSD Staffing is your nearshore operations home—connecting U.S. and Canadian businesses with vetted professionals across Latin America working in aligned time zones.",
           "points": [
             [
-              "What OSR does",
-              "Recruiting, onboarding, sales training, coaching, and daily sales management for MSPs and channel partners."
+              "OSR Manage",
+              "Provides the sales methodology, training, talk tracks, and coaching accountability."
             ],
             [
-              "Why it exists",
-              "Most MSP owners are technical experts, not full-time sales managers. OSR provides the proven playbook and accountability."
-            ]
-          ],
-          "callout": {
-            "label": "REMEMBER",
-            "text": "OSR is your sales-management & training partner—not an IT vendor selling software to prospects."
-          }
-        },
-        {
-          "title": "GSD Staffing: Your Nearshore Home",
-          "summary": "Global Service Delivery (GSD) connects U.S. and Canadian companies with vetted LATAM talent.",
-          "points": [
-            [
-              "Roles GSD places",
-              "SDRs, BDRs, virtual assistants, technical support, marketing, and sales operations."
-            ],
-            [
-              "Why nearshore works",
-              "You collaborate in the same North American time zones with live coaching and structured operations."
+              "GSD Staffing",
+              "Provides the nearshore talent infrastructure (SDRs, BDRs, support, and ops) in LATAM."
             ]
           ]
         },
         {
-          "title": "How We Work with Client MSPs (SDR vs. BDR)",
-          "summary": "OSR + GSD power the pipeline; your assigned client MSP delivers the IT services.",
+          "title": "2. How We Work with Your Client MSP",
+          "explain": "Neither OSR nor GSD fixes computers or sells antivirus directly to businesses. Your assigned client MSP is the actual IT service provider. On every call and LinkedIn message, you represent that specific MSP's brand, territory, and approved offer—using OSR's sales process to create qualified opportunities for them.",
           "points": [
             [
-              "Who you represent on calls",
-              "Always introduce yourself under your assigned MSP's approved name, territory, and offer."
+              "SDR role",
+              "Opens outbound conversations, identifies the prospect's current IT setup, and books qualified discovery calls."
             ],
             [
-              "SDR vs. BDR",
-              "SDRs open conversations, qualify fit, and book discovery calls. BDRs advance new-business opportunities and follow-up outreach."
+              "BDR role",
+              "Advances new-business opportunities after initial appointments and runs targeted field/account follow-up."
             ]
           ],
+          "example": {
+            "title": "IN PRACTICE · INTRODUCING YOURSELF ON A CALL",
+            "situation": "A receptionist asks: 'Wait, what company are you with?'",
+            "bad": "'I'm with GSD Staffing calling on behalf of OSR Manage, and we help MSPs grow sales.'",
+            "good": "'I'm calling from [Assigned MSP Name]—we support local businesses with managed IT and cybersecurity, and I'm reaching out to [Contact Name] regarding your IT setup.'",
+            "why": "Prospects only care about the local IT provider who would support their business. Keep internal company names behind the scenes."
+          },
           "quickCheck": {
-            "prompt": "A prospect asks: 'Wait, are you calling from OSR, GSD, or the local IT company?' What is the right answer?",
+            "prompt": "If a prospect asks whether you recruit staff or manage IT networks, what guides your answer?",
             "options": [
               {
-                "text": "Represent your assigned MSP's approved identity and offer.",
+                "text": "Your assigned MSP's approved identity and IT offer.",
                 "ok": true,
-                "why": "Prospects care about the actual IT provider supporting them, not our internal sister-company structure."
+                "why": "Exactly—you represent the client MSP on that campaign."
               },
               {
-                "text": "Pitch GSD staffing and OSR recruiting services first.",
+                "text": "Pitch GSD Staffing's recruiting services instead.",
                 "ok": false,
-                "why": "That confuses the prospect and goes outside your campaign scope."
+                "why": "GSD Staffing is our internal home, not the MSP offer you're prospecting for."
               }
             ]
           }
@@ -108,7 +97,8 @@ const ONBOARDING={
           "answer": 2
         }
       ],
-      "terms": []
+      "terms": [],
+      "whyItMatters": "Before dialing a single prospect, you need to know who you work for, who you represent on the phone, and why three different company names exist (GSD, OSR, and your client MSP). Getting this clear prevents awkward intros and keeps your positioning sharp."
     },
     {
       "id": "sdr-role",
@@ -117,67 +107,50 @@ const ONBOARDING={
       "subtitle": "Learn here, practice here, and arrive at live check-ins ready.",
       "cards": [
         {
-          "title": "What a Good Call Outcome Looks Like",
-          "summary": "Your goal is not to force a meeting—it is to earn the right next step from real evidence.",
-          "points": [
-            [
-              "Best outcome",
-              "A relevant discovery appointment when the contact is receptive and there is a clear reason to talk."
-            ],
-            [
-              "Other valid outcomes",
-              "A confirmed callback, a corporate routing path, a permissioned email handoff, or a respectful exit."
-            ]
-          ]
-        },
-        {
-          "title": "Stay in Your Lane",
-          "summary": "You uncover the business situation; specialists design and price the technical solution.",
-          "points": [
-            [
-              "Your lane",
-              "Identify their current IT setup, ask about operational impact, and agree on a proportionate next step."
-            ],
-            [
-              "Specialist lane",
-              "Technical audits, architecture, exact scope, SLAs, and pricing quotes."
-            ]
-          ],
+          "title": "1. What Success Actually Looks Like on a Call",
+          "explain": "Your goal is NOT to close a deal on the phone or force someone onto a calendar. Success means listening for a real business opening, identifying their IT setup, and earning the right next step—whether that is a discovery call, a confirmed callback, a corporate routing path, or a polite exit when there is no fit.",
+          "example": {
+            "title": "IN PRACTICE · WHEN A PROSPECT ASKS FOR PRICE",
+            "situation": "Prospect: 'Before we talk, how much do you charge per user?'",
+            "bad": "'Usually around $125 per user per month, depending on your servers.'",
+            "good": "'Pricing depends on your users, devices, and what you actually want covered—our specialist puts exact numbers together after a quick discovery chat. To see if that's even worth your time, how are you handling IT support right now?'",
+            "why": "You stay honest, avoid quoting unapproved numbers, and smoothly pivot back to discovery."
+          },
           "quickCheck": {
-            "prompt": "A prospect asks 'How much do you charge per user?' in the first 20 seconds. What do you do?",
+            "prompt": "A branch office manager says corporate HQ handles all IT decisions and gives you HQ's number. Is that a failed call?",
             "options": [
               {
-                "text": "Give a rough ballpark price so they stay on the phone.",
-                "ok": false,
-                "why": "Unapproved estimates create false expectations and break trust."
+                "text": "No—confirming the real corporate contact route is a valid, useful next step.",
+                "ok": true,
+                "why": "Right! You uncovered where authority actually lives instead of pitching the wrong person."
               },
               {
-                "text": "Explain that pricing depends on their setup, which the specialist reviews after discovery, and ask one setup question.",
-                "ok": true,
-                "why": "Honest boundary + keeps the conversation moving naturally."
+                "text": "Yes—if they didn't book a meeting on the spot, the call failed.",
+                "ok": false,
+                "why": "Forcing a meeting with someone who has zero authority wastes everyone's time."
               }
             ]
           }
         },
         {
-          "title": "How to Use MSP Lab in Order",
-          "summary": "MSP Lab teaches and tests each skill right here so live check-ins with your manager stay short.",
+          "title": "2. How to Move Through MSP Lab in Order",
+          "explain": "MSP Lab is built to teach and test you directly so you don't need hours of live lectures before making calls. Follow this exact order:",
           "points": [
             [
-              "1 · Who We Are & Foundations",
-              "Read the concepts, tap Quick Checks, and pass the lesson quiz."
+              "Step 1 · Who We Are & Foundations",
+              "Understand OSR/GSD/MSPs, IT support models, talk tracks, and LinkedIn social selling—and pass each check."
             ],
             [
-              "2 · Practice Lab",
-              "Build judgment across 85 real-world scenarios."
+              "Step 2 · Practice Lab (85 Scenarios)",
+              "Practice real-world objections, gatekeepers, and discovery moments with instant coaching."
             ],
             [
-              "3 · Call Lab",
-              "Practice full branching conversations from opener to handoff."
+              "Step 3 · Call Lab (4 Full Calls)",
+              "Run complete start-to-finish branching calls before live dialing."
             ],
             [
-              "4 · Glossary",
-              "Keep it open anytime you hear an unfamiliar IT term."
+              "Anytime · Glossary",
+              "Use the Glossary as your quick dictionary whenever you see an unfamiliar IT term."
             ]
           ]
         }
@@ -221,7 +194,8 @@ const ONBOARDING={
           "answer": 1
         }
       ],
-      "terms": []
+      "terms": [],
+      "whyItMatters": "New reps often burn out trying to 'win' every call or answer technical pricing questions they aren't supposed to touch. This lesson defines your exact lane and shows you the order to use MSP Lab so your manager check-ins are fast and focused."
     },
     {
       "id": "msp-model",
@@ -230,16 +204,44 @@ const ONBOARDING={
       "subtitle": "Understand ongoing IT ownership and service models.",
       "cards": [
         {
-          "title": "Managed Service Provider",
-          "body": "A Managed Service Provider (MSP) provides ongoing management and support for agreed parts of a customer’s technology. That can include people’s devices, business systems, networks, cloud services, and security. The agreement defines responsibilities, service hours, exclusions, and how work is requested."
+          "title": "1. Ongoing Management Under an Agreed Scope",
+          "explain": "An MSP (Managed Service Provider) assumes ongoing responsibility for agreed IT functions—such as help desk, 24/7 monitoring, patching, cloud administration, backups, and security—under a defined service agreement. Managed IT does NOT mean unlimited free coverage for every project or hardware purchase.",
+          "points": [
+            [
+              "Proactive core",
+              "Continuous monitoring, maintenance, and vendor coordination between incidents."
+            ],
+            [
+              "Scope boundaries",
+              "Exact hours, onsite visits, and major projects depend on the client MSP's agreement."
+            ]
+          ]
         },
         {
-          "title": "Fully managed, co-managed, break/fix",
-          "body": "Fully managed IT outsources an agreed set of ongoing responsibilities. Co-managed IT shares responsibilities with an internal team. Break/fix is reactive help when something fails. Project work has a defined deliverable, such as a migration. These models can coexist; names alone do not establish scope."
-        },
-        {
-          "title": "Tools support delivery",
-          "body": "Remote Monitoring and Management (RMM) helps a provider monitor and manage devices remotely. A Professional Services Automation (PSA) platform helps organize service work, tickets, and related business processes. Owning a tool or license is different from assigning people to monitor, respond, escalate, and follow through."
+          "title": "2. Full Outsourcing vs. Co-Managed IT",
+          "explain": "Small businesses often outsource all IT to an MSP. Mid-sized companies with internal IT staff often use Co-Managed IT—sharing help desk overflow, after-hours NOC/SOC, or specialized projects.",
+          "example": {
+            "title": "IN PRACTICE · EXPLAINING AN MSP WITHOUT OVERPROMISING",
+            "situation": "Business owner: 'If we hire an MSP, does that mean every IT problem is 100% covered forever?'",
+            "bad": "'Yes, everything is covered 24/7 for one flat price.'",
+            "good": "'An MSP handles the ongoing day-to-day support, monitoring, and maintenance you agree to in the plan—and major projects or special hardware are scoped clearly upfront. What systems matter most to your team right now?'",
+            "why": "Honest about scope while pivoting smoothly into discovery."
+          },
+          "quickCheck": {
+            "prompt": "Does 'Managed IT' automatically include unlimited hardware and every major migration project?",
+            "options": [
+              {
+                "text": "No—coverage depends on the agreed service scope, hours, and project terms.",
+                "ok": true,
+                "why": "Exact scope is always defined in the agreement and confirmed by the specialist."
+              },
+              {
+                "text": "Yes, every MSP includes unlimited free hardware.",
+                "ok": false,
+                "why": "Hardware (like HaaS) and major projects are scoped separately."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We already have someone who fixes computers, and our office manager calls them when something breaks.”",
@@ -286,7 +288,8 @@ const ONBOARDING={
         "co-managed-it",
         "break-fix"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "If you don't know what an MSP actually takes responsibility for—and what stays outside its scope—you risk overpromising on calls or getting stumped when a prospect asks 'So what do you actually do?'"
     },
     {
       "id": "service-map",
@@ -295,16 +298,60 @@ const ONBOARDING={
       "subtitle": "Look beyond cybersecurity.",
       "cards": [
         {
-          "title": "Support and infrastructure",
-          "body": "Common service areas include help desk, employee onboarding and offboarding, device management, servers, networks, connectivity coordination, and vendor management. An MSP may resolve work directly or coordinate with an internet provider or software vendor."
+          "title": "1. The 6 Pillars of an MSP Service Map",
+          "explain": "Most MSP offerings group into six practical areas that solve everyday business friction:",
+          "points": [
+            [
+              "1. User Support & Help Desk",
+              "Day-to-day ticket resolution, onboarding/offboarding, and escalation paths."
+            ],
+            [
+              "2. Devices & Infrastructure (RMM / NOC)",
+              "Monitoring workstations, servers, switches, Wi-Fi, and patching."
+            ],
+            [
+              "3. Cloud & Microsoft 365",
+              "Email, Teams/SharePoint, licensing cleanup, and cloud migrations."
+            ],
+            [
+              "4. Backup & Business Continuity (BDR)",
+              "Tested backups and disaster recovery plans to resume work fast."
+            ],
+            [
+              "5. Cybersecurity",
+              "MFA, endpoint protection (EDR), phishing defense, and security monitoring (SOC)."
+            ],
+            [
+              "6. Advisory & Projects (vCIO)",
+              "IT roadmaps, budgeting, and planned upgrades."
+            ]
+          ]
         },
         {
-          "title": "Cloud, continuity, and protection",
-          "body": "An MSP may manage Microsoft 365 or other cloud environments, permissions, migrations, backups, recovery planning, and security services. Cloud hosting, a software license, and ongoing administration are separate responsibilities."
-        },
-        {
-          "title": "Planning and change",
-          "body": "Some MSPs provide technology roadmaps, budgeting support, lifecycle planning, projects, or strategic guidance such as Virtual Chief Information Officer (vCIO) services. Do not assume every MSP offers everything on this map. Use your assigned brief to confirm the actual portfolio."
+          "title": "2. Listen for the Symptom, Map to the Service",
+          "explain": "You don't need to recite all six pillars on a call. Listen for one pain or change, connect it to the relevant pillar, and ask one focused question.",
+          "example": {
+            "title": "IN PRACTICE · CONNECTING ONE CLUE TO A SERVICE",
+            "situation": "Operations Manager: 'We're hiring 12 people next month and setting up their laptops always takes forever.'",
+            "bad": "'We do help desk, cloud, backups, firewalls, and cybersecurity—let's meet!'",
+            "good": "'User onboarding can slow down a whole launch. Who coordinates laptop setup and Microsoft 365 access for new hires today?'",
+            "why": "Maps their exact clue to User Support & M365 without dumping a full catalog."
+          },
+          "quickCheck": {
+            "prompt": "A prospect says 'We're worried about old software licenses piling up.' Which pillar does that connect to?",
+            "options": [
+              {
+                "text": "Cloud & Microsoft 365 administration / vCIO lifecycle review.",
+                "ok": true,
+                "why": "License management and M365 governance sit right there."
+              },
+              {
+                "text": "Physical office cabling.",
+                "ok": false,
+                "why": "Cabling is infrastructure, not cloud licensing."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We’re not shopping for cybersecurity. We need our new employees productive faster.”",
@@ -347,7 +394,8 @@ const ONBOARDING={
         }
       ],
       "terms": [],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Prospects rarely say 'I need an MSP.' They say 'onboarding new hires takes days' or 'Microsoft 365 is messy.' Mapping what you hear to the 6 core service areas lets you ask smart follow-up questions without lecturing."
     },
     {
       "id": "support-delivery",
@@ -356,16 +404,44 @@ const ONBOARDING={
       "subtitle": "Tickets, priority, escalation, and accountability.",
       "cards": [
         {
-          "title": "The service journey",
-          "body": "A user reports an issue through an approved channel. The team records a ticket, assesses urgency and business impact, assigns ownership, works the issue, escalates when needed, and confirms the result. A major office outage and one user’s low-priority request need different handling."
+          "title": "1. Help Desk, Escalation & Onsite vs. Remote",
+          "explain": "Good support isn't just answering the phone. Most routine issues (password resets, software glitches) are solved remotely via help desk (Level 1–2), while complex server/network issues escalate to senior engineers (Level 3–4) or require local onsite hands.",
+          "points": [
+            [
+              "Response time vs. Resolution time",
+              "Response time is how fast they acknowledge the ticket; resolution time is when work actually resumes."
+            ],
+            [
+              "Coverage hours",
+              "Business-hours support is very different from 24/7/365 NOC monitoring."
+            ]
+          ]
         },
         {
-          "title": "Response is not resolution",
-          "body": "A Service Level Agreement (SLA) defines service commitments in an agreement. A response target means acknowledgment or the agreed initial action; it is not automatically a fixed-time repair. Ask how issues are handled today without promising a resolution time."
-        },
-        {
-          "title": "Coverage has several meanings",
-          "body": "Monitoring can run continuously while live help desk availability is limited to contracted hours. After-hours support may have eligibility or escalation conditions. The MSP manages its staffing and agreed execution; the customer still approves business priorities, budgets, and access."
+          "title": "2. Spot Delivery Friction Without Attacking",
+          "explain": "Ask neutral process questions that let the prospect reveal delays on their own.",
+          "example": {
+            "title": "IN PRACTICE · PROBING SUPPORT DELIVERY",
+            "situation": "Office Manager: 'Yeah, we have an IT guy we call when things break.'",
+            "bad": "'So your response times must be terrible.'",
+            "good": "'When someone on your team has an urgent issue during a busy morning—or when your tech is out—how long does it usually take before they're back up and running?'",
+            "why": "Separates response vs. resolution and exposes coverage gaps naturally."
+          },
+          "quickCheck": {
+            "prompt": "A vendor promises a '15-minute SLA response time.' Does that mean the problem is fixed in 15 minutes?",
+            "options": [
+              {
+                "text": "No—response time is initial acknowledgment/engagement, not guaranteed resolution time.",
+                "ok": true,
+                "why": "Never confuse initial response with full fix time."
+              },
+              {
+                "text": "Yes, SLA response always guarantees a 15-minute fix.",
+                "ok": false,
+                "why": "Complex issues take longer to resolve."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We have 24/7 monitoring, but when someone cannot log in at night, we wait until morning.”",
@@ -411,7 +487,8 @@ const ONBOARDING={
         "sla",
         "help-desk"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Every prospect says 'Our support is fine' until you ask how tickets actually get resolved, who covers after hours, or what happens when an issue escalates. Knowing delivery mechanics helps you ask sharper questions."
     },
     {
       "id": "devices-networks",
@@ -420,16 +497,44 @@ const ONBOARDING={
       "subtitle": "Recognize the service area without diagnosing.",
       "cards": [
         {
-          "title": "Endpoints",
-          "body": "Laptops, desktops, and mobile devices are endpoints. Managing them can include setup, updates, access configuration, troubleshooting, and lifecycle replacement. A new hire waiting for a laptop is a business problem as well as an IT task."
+          "title": "1. Endpoints, Networks & RMM in Plain English",
+          "explain": "An endpoint is any user device connected to business systems (laptops, desktops, tablets, servers). The network (routers, switches, Wi-Fi access points, firewall, ISP line) connects those endpoints to cloud apps and files. RMM (Remote Monitoring & Management) is the software an MSP uses to watch device health and push patches silently in the background.",
+          "points": [
+            [
+              "Patch management",
+              "Keeping OS and apps updated so bugs and security holes don't pile up."
+            ],
+            [
+              "LAN vs. WAN",
+              "LAN is inside one office; WAN/VPN connects multiple sites or remote workers."
+            ]
+          ]
         },
         {
-          "title": "Networks and connectivity",
-          "body": "Office Wi-Fi, switches, firewalls, internet connections, and remote access connect people to applications. A slow application could have many causes. An SDR should explore who is affected, how often, and what work is interrupted, rather than declare the root cause."
-        },
-        {
-          "title": "Vendor coordination",
-          "body": "The MSP may coordinate with internet, software, and hardware providers within its scope. A clear owner can reduce the customer’s coordination burden. That does not mean the MSP controls every third-party outage or can guarantee its repair time."
+          "title": "2. Don't Diagnose—Explore Business Impact",
+          "explain": "Even if a prospect describes slow Wi-Fi or aging servers, never play technician on the phone. Ask how it affects staff and who owns maintaining it.",
+          "example": {
+            "title": "IN PRACTICE · AGING HARDWARE SIGNAL",
+            "situation": "Prospect: 'Our office server is six years old and keeps rebooting.'",
+            "bad": "'You need to virtualize that onto a new SAN with 64GB RAM right away.'",
+            "good": "'When that server reboots mid-day, how many people get kicked out of their work—and do you already have a replacement plan on your roadmap?'",
+            "why": "Explores operational impact and timeline, leaving technical design to the specialist."
+          },
+          "quickCheck": {
+            "prompt": "If a prospect mentions 'slow internet across the warehouse,' should you diagnose whether it's the ISP or an access point?",
+            "options": [
+              {
+                "text": "No—explore how the slowdown impacts operations and route technical diagnosis to a specialist.",
+                "ok": true,
+                "why": "Stay in your SDR/BDR lane: impact + ownership + next step."
+              },
+              {
+                "text": "Yes—tell them to buy a new router before the discovery call.",
+                "ok": false,
+                "why": "Never prescribe hardware on a prospecting call."
+              }
+            ]
+          }
         }
       ],
       "scene": "“Our booking system freezes twice a week, and everyone blames someone else.”",
@@ -472,7 +577,8 @@ const ONBOARDING={
         }
       ],
       "terms": [],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Prospects talk about 'slow Wi-Fi,' 'servers,' and 'new offices.' You don't need to configure a router, but you do need to know what endpoints, networks, and RMM mean so you sound credible."
     },
     {
       "id": "cloud",
@@ -481,16 +587,44 @@ const ONBOARDING={
       "subtitle": "Licenses, administration, identity, and change.",
       "cards": [
         {
-          "title": "Cloud in plain English",
-          "body": "Cloud services provide applications or computing resources through a provider rather than requiring every system to run in the customer’s office. SaaS delivers an application; IaaS provides infrastructure resources. The SDR needs the business context, not a platform-design discussion."
+          "title": "1. Cloud Still Needs Administration & Support",
+          "explain": "Moving email and files to Microsoft 365 or cloud servers (IaaS) eliminates some physical hardware, but someone still has to manage user accounts, permissions, licensing, MFA, migrations, and backups.",
+          "points": [
+            [
+              "Microsoft 365",
+              "Licensing tiers, Teams/SharePoint permissions, and onboarding/offboarding still need active admin."
+            ],
+            [
+              "Cloud migration",
+              "Moving workloads to the cloud requires planning, compatibility checks, and downtime control."
+            ]
+          ]
         },
         {
-          "title": "Having Microsoft 365 is a starting point",
-          "body": "Microsoft 365 provides productivity services and capabilities that depend on the plan and configuration. Someone still needs to manage users, permissions, settings, support, and change. Buying licenses does not by itself describe how those responsibilities are handled."
-        },
-        {
-          "title": "Migration is a project",
-          "body": "Moving email, files, or systems needs planning around access, dependencies, disruption, and responsibilities. Ongoing management after the move is another conversation. Discover a planned change and its business reason; leave architecture and validation to specialists."
+          "title": "2. Handle the 'Everything Is in the Cloud' Brush-Off",
+          "explain": "Acknowledge their setup, then ask who handles user administration, security settings, and licensing cleanup.",
+          "example": {
+            "title": "IN PRACTICE · 'WE USE MICROSOFT 365, WE'RE GOOD'",
+            "situation": "Prospect: 'We moved to Microsoft 365 two years ago, so we don't really have servers to manage.'",
+            "bad": "'Actually, Microsoft 365 isn't backed up and you're vulnerable.'",
+            "good": "'M365 simplifies a lot. When new staff join, someone leaves, or licenses need adjusting, who administers that day to day?'",
+            "why": "Neutral question that uncovers who owns cloud admin and offboarding."
+          },
+          "quickCheck": {
+            "prompt": "A prospect says 'We have Microsoft 365 and 2-step verification.' What does that prove?",
+            "options": [
+              {
+                "text": "Some tools are in place, but support ownership, administration, and wider IT priorities still need context.",
+                "ok": true,
+                "why": "Tools alone don't tell you who manages them."
+              },
+              {
+                "text": "They have zero IT needs.",
+                "ok": false,
+                "why": "M365 still requires ongoing user support, security, and backup."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We’re on Microsoft 365 already. Our finance manager still handles every new account and access issue.”",
@@ -536,7 +670,8 @@ const ONBOARDING={
         "cloud",
         "microsoft-365"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Almost every business uses Microsoft 365 or cloud apps, so prospects often think 'We're in the cloud, we don't need IT.' Knowing what cloud still requires prevents dead-end calls."
     },
     {
       "id": "continuity",
@@ -545,16 +680,44 @@ const ONBOARDING={
       "subtitle": "A copy of data and a workable recovery plan are different.",
       "cards": [
         {
-          "title": "Backup and restore",
-          "body": "A backup preserves copies for recovery. A restore is the process of recovering data or systems. A provider needs to understand what is protected, how often, where copies are kept, and how recovery is tested. An SDR should not request confidential configurations."
+          "title": "1. Backup vs. Business Continuity (BDR / BCDR)",
+          "explain": "A basic backup copies files (sometimes onto a local NAS drive in the same office). Business Continuity & Disaster Recovery (BDR/BCDR) combines off-site/co-location redundancy with tested restore procedures so the business can keep operating during an outage.",
+          "points": [
+            [
+              "Backup copy",
+              "Just having files saved somewhere—useless if never tested or sitting on the same infected network."
+            ],
+            [
+              "Recovery plan",
+              "Defines which critical systems must come back first and how long downtime is tolerable."
+            ]
+          ]
         },
         {
-          "title": "Recovery expectations",
-          "body": "Recovery Point Objective (RPO) concerns how much data loss is tolerable, expressed as a time window. Recovery Time Objective (RTO) concerns the target time to restore operations. You can ask which workflows must resume first and how long the business can reasonably operate without them; specialists validate technical targets."
-        },
-        {
-          "title": "Continuity is a business conversation",
-          "body": "Disaster recovery focuses on restoring technology. Business continuity includes how people keep essential work going during disruption. Internet loss, accidental deletion, hardware failure, and security incidents can all interrupt operations. Do not use a backup claim to promise zero downtime."
+          "title": "2. Ask the Restore Question",
+          "explain": "Don't argue about backup software names. Ask what happens if an essential system stops tomorrow.",
+          "example": {
+            "title": "IN PRACTICE · 'OUR FILES ARE BACKED UP'",
+            "situation": "Owner: 'Yeah, we have backups running every night.'",
+            "bad": "'Which backup software? You probably need our BDR appliance.'",
+            "good": "'Good that you have copies running. If your main server went down tomorrow morning, how long would it take to get the team back to work—and when was the last test restore?'",
+            "why": "Separates having a copy from actual recovery speed."
+          },
+          "quickCheck": {
+            "prompt": "Why is a local backup drive sitting next to the server not a complete disaster recovery plan?",
+            "options": [
+              {
+                "text": "Fire, theft, power surges, or ransomware on the local network can wipe out both the server and the local backup.",
+                "ok": true,
+                "why": "True continuity needs off-site redundancy and tested restores."
+              },
+              {
+                "text": "Because local drives cannot store files.",
+                "ok": false,
+                "why": "They store files, but lack off-site redundancy and tested continuity."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We back everything up. We have never actually tried restoring the scheduling system.”",
@@ -600,7 +763,8 @@ const ONBOARDING={
         "backup",
         "disaster-recovery"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Every business owner says 'We're backed up.' The real question isn't whether copies exist—it's how fast they can recover and keep working if a server fails or ransomware hits."
     },
     {
       "id": "security",
@@ -609,16 +773,48 @@ const ONBOARDING={
       "subtitle": "Acknowledge protection without promising immunity.",
       "cards": [
         {
-          "title": "Security has several layers",
-          "body": "Access controls, updates, endpoint protection, awareness, monitoring, backup, and response planning address different risks. Microsoft 365 and two-step verification can be valuable protections; their presence does not prove every risk or operational responsibility is covered."
+          "title": "1. Layered Security in Plain English",
+          "explain": "Basic antivirus and a firewall are no longer enough on their own. Modern MSPs layer protection across people, devices, and monitoring:",
+          "points": [
+            [
+              "MFA (Multi-Factor Authentication)",
+              "Stops stolen passwords from granting instant access."
+            ],
+            [
+              "EDR & SOC",
+              "EDR detects suspicious behavior on laptops/servers; a 24/7 SOC investigates alerts."
+            ],
+            [
+              "Phishing & Ransomware",
+              "Deceptive emails that trick staff into handing over logins or encrypting company data."
+            ]
+          ]
         },
         {
-          "title": "Business relevance before fear",
-          "body": "Small organizations still depend on technology and data. Size alone does not establish immunity, but it also does not justify telling a particular prospect that an attack is inevitable. Explore their priorities, responsibilities, and any planning needs without using threats to pressure a meeting."
-        },
-        {
-          "title": "Stay within approved scope",
-          "body": "An MSP may offer security services itself or work with specialist partners. Do not claim guaranteed protection, declare a breach, or assess compliance from a short outbound conversation. The SDR can establish whether a scoped specialist discussion is welcome."
+          "title": "2. Educate Without Scare Tactics",
+          "explain": "Never tell a prospect 'You're going to get hacked.' Connect security to compliance, cyber insurance requirements, or operational continuity.",
+          "example": {
+            "title": "IN PRACTICE · 'WE HAVE ANTIVIRUS & CYBER INSURANCE'",
+            "situation": "Prospect: 'We already have antivirus and a cyber insurance policy.'",
+            "bad": "'That won't save you—you're going to get hit with ransomware.'",
+            "good": "'Cyber insurance is smart to have for financial recovery. A lot of carriers now require MFA, EDR, and 24/7 monitoring just to keep coverage valid—who handles those security checks for you today?'",
+            "why": "Respects what they have while opening a practical conversation about prevention and policy compliance."
+          },
+          "quickCheck": {
+            "prompt": "What is the key difference between a NOC and a SOC?",
+            "options": [
+              {
+                "text": "NOC monitors network/server uptime and patches; SOC monitors and responds to cybersecurity threats.",
+                "ok": true,
+                "why": "Clean distinction that shows real MSP fluency."
+              },
+              {
+                "text": "They are two names for the exact same help-desk team.",
+                "ok": false,
+                "why": "Infrastructure uptime (NOC) and security response (SOC) are separate functions."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We use Microsoft 365 and two-step verification, so hackers cannot get us.”",
@@ -664,7 +860,8 @@ const ONBOARDING={
         "mfa",
         "cybersecurity"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Cybersecurity is one of the strongest openers for MSPs—especially with rising AI phishing and ransomware. The key is educating without sounding like a fear-mongering salesperson."
     },
     {
       "id": "business-value",
@@ -673,16 +870,48 @@ const ONBOARDING={
       "subtitle": "Explain the outcome and the conditions.",
       "cards": [
         {
-          "title": "Capacity and coordination",
-          "body": "An MSP can provide a team and an agreed service process so a customer has less day-to-day staffing and vendor coordination to manage. The provider takes responsibility for its people and agreed execution. Scope, escalation routes, and accountability still need to be clear."
+          "title": "1. Feature → Operational Impact → Business Value",
+          "explain": "Whenever you mention an IT service, translate it one step further into what it means for the owner, finance lead, or operations team:",
+          "points": [
+            [
+              "24/7 Monitoring (Feature)",
+              "Catches failing drives or alerts overnight → Prevents surprise morning downtime (Value)."
+            ],
+            [
+              "Predictable Monthly Fee (Feature)",
+              "Replaces erratic hourly bills → Easier budgeting and cost control (Value)."
+            ],
+            [
+              "Co-Managed Overflow (Feature)",
+              "Absorbs L1/L2 tickets → Frees internal IT or managers for strategic growth (Value)."
+            ]
+          ]
         },
         {
-          "title": "Cost and coverage",
-          "body": "Potential value can include more predictable spending, access to broader skills, or less management overhead. Savings and 24/7 live support depend on the actual offer and the customer’s baseline. Do not guarantee a lower bill or continuous coverage from the MSP label alone."
-        },
-        {
-          "title": "Use the prospect’s words",
-          "body": "If a manager spends Fridays chasing ticket updates, explore the time and ownership problem. If an internal IT team is planning a migration, explore capacity and priorities. Relate one approved capability to the stated situation instead of reciting a full service catalog."
+          "title": "2. Keep Claims Grounded",
+          "explain": "Connect capabilities to potential benefits without inventing unapproved ROI numbers or guaranteeing 100% immunity.",
+          "example": {
+            "title": "IN PRACTICE · TRANSLATING VALUE",
+            "situation": "Prospect asks: 'Why would we switch from our current setup to a managed service?'",
+            "bad": "'We guarantee zero downtime and 40% cost savings in month one.'",
+            "good": "'Instead of reacting when staff get stuck and paying surprise hourly bills, you get proactive monitoring and a predictable monthly plan so your team stays focused on their real work.'",
+            "why": "Clear, believable value without unapproved guarantees."
+          },
+          "quickCheck": {
+            "prompt": "Which statement is an honest, value-focused positioning line?",
+            "options": [
+              {
+                "text": "'Proactive support helps reduce repeat interruptions and keeps IT costs predictable.'",
+                "ok": true,
+                "why": "Grounded, clear, and focused on business outcomes."
+              },
+              {
+                "text": "'We guarantee you will never have an IT issue or pay extra again.'",
+                "ok": false,
+                "why": "Never make absolute guarantees."
+              }
+            ]
+          }
         }
       ],
       "scene": "“Our IT manager is good, but vacations are difficult and projects stop whenever support requests pile up.”",
@@ -725,7 +954,8 @@ const ONBOARDING={
         }
       ],
       "terms": [],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Prospects don't buy 'RMM agents' or 'patching.' They buy less downtime, predictable budgets, faster onboarding, and peace of mind. This lesson connects technical features to real business outcomes."
     },
     {
       "id": "assessments",
@@ -734,16 +964,44 @@ const ONBOARDING={
       "subtitle": "Earn interest through a clear, permission-based scope.",
       "cards": [
         {
-          "title": "A reason for a second opinion",
-          "body": "An assessment can help clarify the current environment, identify areas to investigate, or support planning. A trusted incumbent and a second opinion can coexist. Do not claim that every assessment will uncover weaknesses or require a provider change."
+          "title": "1. What an Assessment Is (And Isn't)",
+          "explain": "A third-party IT network or security risk assessment gives leadership an objective baseline of vulnerabilities, aging hardware, licensing waste, and backup gaps. It is a scoped review—not an automatic contract to switch providers.",
+          "points": [
+            [
+              "Paid vs. Free",
+              "Never assume an assessment is free. Always check your assigned MSP's client brief first."
+            ],
+            [
+              "Second opinion",
+              "Even satisfied prospects sometimes welcome an outside baseline every 2–3 years."
+            ]
+          ]
         },
         {
-          "title": "Different reviews answer different questions",
-          "body": "An IT review, security assessment, vulnerability scan, penetration test, and compliance review have different scopes. Do not use the labels interchangeably or promise testing the MSP has not approved. Access and testing require appropriate authorization."
-        },
-        {
-          "title": "Confirm the offer",
-          "body": "Know from your campaign brief whether the client’s assessment is paid or free before making the call—for example, Athens Micro only offers paid assessments. State the fee structure clearly, then sell why taking the discovery appointment is still worth their time to review scope and priorities."
+          "title": "2. Handling Assessment Fee & Scope Questions",
+          "explain": "If a prospect asks whether the assessment costs anything and your brief doesn't specify, be transparent and offer to confirm exact terms.",
+          "example": {
+            "title": "IN PRACTICE · 'IS THE ASSESSMENT FREE?'",
+            "situation": "Prospect: 'Before I agree to a call, is this security assessment free?'",
+            "bad": "'Yes, assessments are always free intro offers.'",
+            "good": "'I want to give you the exact answer—our team scopes assessments based on environment size, so let me confirm whether there is a fee for your setup before we schedule anything.'",
+            "why": "Protects trust and never invents commercial terms."
+          },
+          "quickCheck": {
+            "prompt": "Your client brief doesn't say whether the third-party assessment is free or paid. A prospect asks. What do you say?",
+            "options": [
+              {
+                "text": "Offer to confirm the exact scope and any fee before they decide.",
+                "ok": true,
+                "why": "Honest, accurate, and keeps credibility intact."
+              },
+              {
+                "text": "Say it's free so they book the meeting.",
+                "ok": false,
+                "why": "Promising 'free' when an MSP charges breaks trust immediately."
+              }
+            ]
+          }
         }
       ],
       "scene": "“If we do a third-party assessment, will you charge us?” Your campaign brief states this client only offers paid assessments.",
@@ -788,7 +1046,8 @@ const ONBOARDING={
       "terms": [
         "third-party-assessment"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Many MSP campaigns lead with a third-party network or security assessment. Remember Robb's rule: some MSPs offer free assessments and others charge a fee—never guess or promise 'free' unless your approved brief confirms it."
     },
     {
       "id": "breakfix-vs-msp",
@@ -798,80 +1057,44 @@ const ONBOARDING={
       "subtitle": "Compare reactive billing, internal tech levels, and buyer-level language.",
       "cards": [
         {
-          "title": "Fire Truck vs. Smoke Detector",
-          "summary": "Break/Fix only shows up after the fire starts; an MSP prevents the fire from spreading.",
-          "points": [
-            [
-              "Why Break/Fix feels cheaper—but isn't",
-              "Clients pay hourly (often 15, 30, or 60-min minimums for a 7-min password reset), suffer long downtime, and pull coworkers or owners into DIY fixes."
-            ],
-            [
-              "Misaligned incentive",
-              "A Break/Fix tech only gets paid when things break."
-            ],
-            [
-              "Why Managed Services wins",
-              "24/7 monitoring, unlimited support within scope, predictable monthly cost (MRR), and peace of mind."
-            ]
-          ],
-          "callout": {
-            "label": "ANALOGY TO USE ON CALLS",
-            "text": "Think of Break/Fix like a fire truck—they only arrive after damage starts. An MSP is your smoke detector, catching alerts before they halt your team."
+          "title": "1. Fire Truck vs. Smoke Detector (Break/Fix vs. MSP)",
+          "explain": "In Break/Fix, the client calls a 'trunk slammer' or hourly tech only after something breaks—often billed in 15-, 30-, or 60-minute minimums even for a 7-minute password reset. Meanwhile, employees waste paid hours trying DIY fixes or sitting idle, and the tech only gets paid when things fail. An MSP is a smoke detector: 24/7 proactive monitoring, predictable monthly spend, and aligned incentives.",
+          "example": {
+            "title": "IN PRACTICE · REFRAMING 'WE ONLY PAY WHEN IT BREAKS'",
+            "situation": "Owner: 'We have a local tech we call when something breaks. Why pay every month?'",
+            "bad": "'Because Break/Fix is outdated and your network is going to get hacked.'",
+            "good": "'That makes sense if nothing ever slows down. Most owners realize the real invoice isn't the hourly tech bill—it's 10 employees sitting idle waiting for a callback. How much downtime have you run into this year?'",
+            "why": "Shifts the conversation from hourly rates to lost productivity without attacking their current tech."
           }
         },
         {
-          "title": "IT Tech Levels 0–5 vs. an MSP Team",
-          "summary": "Hiring every IT skill level in-house costs far more than most growing companies can justify.",
-          "points": [
-            [
-              "Levels 0–2 (Daily support)",
-              "L0 Intern · L1 Tech (~60% of issues, $40–$50k/yr) · L2 SysAdmin (~25%, $50–$70k/yr)."
-            ],
-            [
-              "Levels 3–5 (Servers & architecture)",
-              "L3 System Engineer (~10%, $60–$80k/yr) · L4 Network Engineer (~5%, $70–$105k/yr) · L5 Enterprise Architect."
-            ],
-            [
-              "The MSP advantage",
-              "MSPs bundle Levels 1–4 for a predictable fee and remove single-person vacation, sick-day, or turnover risk."
-            ]
-          ],
+          "title": "2. IT Tech Levels 0–5 & Hiring-Offset Math",
+          "explain": "Internal IT spans Level 0 (Intern) through Level 5 (Enterprise Engineer): L1 (~60% of tickets, $40–$50k), L2 (~25%, $50–$70k), L3 (~10%, $60–$80k), L4 (~5%, $70–$105k). Most SMBs can't afford every tier, and one solo tech leaves gaps during vacations or illness (major IT failures put nearly 50% of impacted companies out of business within a year). Even better: if an internal team is hiring another tech, an MSP offsets that salary, commission, and benefits with a predictable monthly fee—freeing budget for servers or projects.",
           "quickCheck": {
-            "prompt": "Why is relying on a single Level 1 tech risky even if they are great at daily tickets?",
+            "prompt": "An IT Manager says: 'We're actually in the middle of hiring another person for our team.' What is your best angle?",
             "options": [
               {
-                "text": "One person can't cover 24/7, vacations, or Level 3–4 network/security escalations.",
+                "text": "Position the MSP as a predictable-cost Wingman that can offset that new hire requisition so they can reallocate budget.",
                 "ok": true,
-                "why": "Exactly—an MSP gives them a full multi-tier team behind one predictable agreement."
+                "why": "Exact OSR play: you aren't replacing their team—you're saving them salary/benefits overhead."
               },
               {
-                "text": "Level 1 techs aren't allowed to reset passwords.",
+                "text": "Tell them to fire their current team and outsource everything.",
                 "ok": false,
-                "why": "Password resets and basic PC issues are ~60% of what Level 1 handles."
+                "why": "Threatening their jobs shuts the call down immediately."
               }
             ]
           }
         },
         {
-          "title": "Speak the Buyer’s Language",
-          "summary": "The exact same MSP value lands differently depending on who is on the phone.",
-          "points": [
-            [
-              "Manager Level (IT/Ops/Office Mgr, SysAdmin)",
-              "Use: Ease of use, fast implementation, seamless, intuitive, low maintenance."
-            ],
-            [
-              "VP / Director Level",
-              "Use: Sustainability, transparency, robust, risk-averse, safe, budget."
-            ],
-            [
-              "Executive Level (CEO, CFO, CTO, CIO)",
-              "Use: IT roadmap, ROI, capital budgets, stability, productivity, labor reallocation."
-            ]
-          ],
-          "callout": {
-            "label": "QUICK TIP",
-            "text": "With a CFO, talk predictable budgets and productivity—not help-desk ticket mechanics."
+          "title": "3. Translate IT Into Their Money Language (The Law Firm Lesson)",
+          "explain": "Never pitch the same way to a SysAdmin, an Office Manager, and a CEO/Partner. Manager Level cares about ease of use, fast implementation, and low maintenance. VP/Director Level cares about sustainability, transparency, risk aversion, and budget. Executives care about IT roadmap, ROI, stability, and productivity.",
+          "example": {
+            "title": "REAL OSR CASE · CLOSING A SEATTLE LAW FIRM",
+            "situation": "A law firm's servers kept freezing. Paralegals kept walking away to the break room for coffee until IT remoted in. The Office Administrator loved the MSP proposal, but the senior partners wouldn't sign.",
+            "bad": "Repeating technical specs about outdated hardware and server patches to the attorneys.",
+            "good": "Sitting down with the partners and framing it in their currency: 'Think about the billable hours walking out the door into the break room every time a paralegal's screen freezes.'",
+            "why": "Attorneys understand billable time. Always translate IT downtime into the prospect's specific business metric."
           }
         }
       ],
@@ -920,7 +1143,8 @@ const ONBOARDING={
         "managed-it",
         "mrr",
         "vcio"
-      ]
+      ],
+      "whyItMatters": "9 out of 10 prospects you reach already work with an IT provider—many on Break/Fix or hourly blocks. Knowing how to reframe hidden costs and translate IT problems into the buyer's business language (like 'billable time' for a law firm) is what turns a brush-off into a booked meeting."
     },
     {
       "id": "wingman-comanaged",
@@ -930,68 +1154,57 @@ const ONBOARDING={
       "subtitle": "Position the MSP alongside internal IT rather than against it.",
       "cards": [
         {
-          "title": "Meeting in the Middle (Internal IT + MSP)",
-          "summary": "Co-Managed IT is a partnership—never a threat to replace internal IT staff.",
-          "points": [
-            [
-              "What Internal IT keeps",
-              "Strategic planning, business-specific applications, risk mitigation, and internal context."
-            ],
-            [
-              "What the MSP brings",
-              "Help desk overflow, 24/7 monitoring, cybersecurity, BDR, specialized engineering, and project capacity."
-            ],
-            [
-              "Where they meet",
-              "Scalability, productivity, continuity, and cost reduction."
-            ]
-          ],
-          "callout": {
-            "label": "SAY THIS TO INTERNAL IT",
-            "text": "\"We're not looking to replace your team—many IT leads use us as a wingman for after-hours, overflow tickets, or big projects.\""
+          "title": "1. The Wingman Approach: Where Internal IT & MSP Meet",
+          "explain": "Co-Managed IT means sharing the workload so nobody burns out. Internal IT keeps what they know best—strategic planning, company-specific applications, risk mitigation, and business context. The MSP team plugs in behind them with 24/7 help desk, security monitoring, BDR, specialized engineering, and project muscle. Where they overlap is pure business value: scalability, productivity, efficiency, continuity, and cost reduction.",
+          "example": {
+            "title": "IN PRACTICE · DISARMING AN INTERNAL IT MANAGER",
+            "situation": "IT Manager: 'I handle all the IT here myself, so we don't need an outside provider.'",
+            "bad": "'Usually one IT person costs more than an MSP and can't keep up with cybersecurity.'",
+            "good": "'That makes sense—you know your environment best. Most solo IT leads we work with aren't looking to be replaced; they use us as a wingman to absorb repetitive help-desk noise or cover vacations and big projects. When you're out for a week, who backs you up?'",
+            "why": "You validate their ownership, remove the fear of replacement, and uncover real overflow or coverage gaps."
           }
         },
         {
-          "title": "Six Wingman Talking Points",
-          "summary": "Use these six angles whenever a prospect says 'We already have an IT guy.'",
+          "title": "2. Six Wingman Angles to Keep in Your Pocket",
+          "explain": "Depending on what the internal IT contact or owner mentions, lean on one of these six benefits:",
           "points": [
             [
-              "Offload repetitive tickets",
-              "Free internal staff from password resets and basic L1/L2 noise."
+              "1. Alleviate stress",
+              "Offload repetitive L1/L2 password resets and ticket overflow."
             ],
             [
-              "Fill specialized skill gaps",
-              "Instant access to security, cloud, and network engineers."
+              "2. Fill skill gaps",
+              "Bring in specialists for security, cloud, or complex networks."
             ],
             [
-              "Boost morale & retention",
-              "Let internal IT focus on high-impact projects."
+              "3. Boost morale",
+              "Free internal staff from boring tickets so they can do strategic work."
             ],
             [
-              "Cheaper than hiring",
-              "Scale capacity faster without recruiting, salary, and benefits overhead."
+              "4. Cheaper than hiring",
+              "Add capacity faster without recruiting, salary, and benefits."
             ],
             [
-              "Eliminate key-person dependency",
-              "Coverage continues seamlessly during vacations or sick days."
+              "5. Eliminate single-point dependency",
+              "Coverage continues during vacations, illness, or turnover."
             ],
             [
-              "Project partnership",
+              "6. Project partnership",
               "Extra hands for migrations, office moves, and hardware rollouts."
             ]
           ],
           "quickCheck": {
-            "prompt": "An IT Manager says: 'We handle IT in-house.' What is your best next move?",
+            "prompt": "Why should you never imply an MSP will replace an internal IT person?",
             "options": [
               {
-                "text": "Explain that in-house IT is too expensive and they should outsource everything.",
-                "ok": false,
-                "why": "Putting the IT Manager on the defensive ends the call."
+                "text": "Because internal IT is often the influencer or decision-maker—if they feel threatened, they will block the meeting.",
+                "ok": true,
+                "why": "Exactly. Turn them into an ally by offering wingman support."
               },
               {
-                "text": "Ask where extra capacity, after-hours coverage, or project help would take pressure off their plate.",
-                "ok": true,
-                "why": "Positions the MSP as their wingman and opens Co-Managed discovery."
+                "text": "Because MSPs are legally barred from working with internal IT.",
+                "ok": false,
+                "why": "Co-Managed partnerships are one of the fastest-growing MSP models."
               }
             ]
           }
@@ -1041,7 +1254,8 @@ const ONBOARDING={
         "overflow",
         "project-work",
         "vcio"
-      ]
+      ],
+      "whyItMatters": "When a prospect says 'We already have an IT person,' rookie reps hang up. In reality, solo IT staff and small internal teams are some of our best opportunities—if you know how to position the MSP as their Wingman instead of a threat."
     },
     {
       "id": "it-support-talk-tracks",
@@ -1051,85 +1265,82 @@ const ONBOARDING={
       "subtitle": "Identify the prospect’s current IT setup and choose the matching talk track.",
       "cards": [
         {
-          "title": "The 4 Internal IT Setups",
-          "summary": "Listen for who handles IT inside the company—each setup has a specific talk track.",
+          "title": "1. The 4 Internal IT Setups (Team, Solo, Corporate, DIY)",
+          "explain": "When IT is handled in-house, listen for which of the four setups you have on the line:",
           "points": [
             [
-              "Internal Team (larger firms)",
-              "10-person team costs >$1M/yr. Pitch co-managed helpdesk, BDR, and project work."
+              "Internal Team",
+              "Larger firms (10-person team >$1M/yr). Don't try to take over—pitch Wingman helpdesk, BDR, projects, or offsetting a new hire requisition."
             ],
             [
-              "Internal Individual (solo IT)",
-              "$70k+ plus benefits, often overwhelmed, no 24/7 backup. Pitch Wingman coverage and deeper skills."
+              "Internal Individual",
+              "Solo IT person ($70k+ + benefits). Their hair goes up if you sound like you want their job—position as their Wingman for vacations, nights, and overflow."
             ],
             [
-              "Internal Corporate (branch office)",
-              "IT decisions live at HQ. Get the home-office route and pitch local boots-on-the-ground support."
+              "Internal Corporate",
+              "Branch office governed by HQ (e.g., calling Virginia, HQ is in Seattle). Ask if the local branch has any say; if not, don't spin your wheels—pitch local boots-on-the-ground only if they influence decisions."
             ],
             [
-              "Internal DIY (owner/office mgr)",
-              "Not hired to do IT. Lead with empathy ('wears a lot of hats') and lost revenue time."
+              "Internal DIY",
+              "Small business (20–25 PCs) where the owner or office manager wears the IT hat. Lead with empathy ('you're juggling a lot of plates') and proactive 'smoke before the fire'—though some owners won't spend until pain hits."
             ]
           ],
-          "callout": {
-            "label": "EMPATHY OPENER FOR DIY",
-            "text": "\"It sounds like you wear a lot of hats—when IT pulls you away from your real job, what gets pushed to the back burner?\""
+          "example": {
+            "title": "IN PRACTICE · INTERNAL DIY OPENER",
+            "situation": "Owner: 'I'm technical enough, I just handle the computers myself or have a buddy help.'",
+            "bad": "'You shouldn't do that yourself—it's super risky.'",
+            "good": "'Man, you're juggling a lot of plates! Right now you're stuck being reactive when someone yells about a blue screen. When IT pulls you away from running the company, what gets put on hold?'",
+            "why": "Empathy + proactive 'smoke before the fire' without lecturing them."
           }
         },
         {
-          "title": "The 5 Outsourced IT Setups",
-          "summary": "Once you know they outsource, identify the agreement type so you don't push at the wrong time.",
+          "title": "2. The 5 Outsourced IT Setups (And When to Ask About the Out Clause)",
+          "explain": "When they already use an outside provider, match your move to their agreement:",
           "points": [
             [
               "Under Contract (CED)",
-              "1–5 yr term. Apply the 6-Month Rule: <6 mo to end date → push for appointment; >6 mo → ask review window, send info, follow up 90–120 days prior."
+              "1–5 yr terms (often tied to hardware warranties). Apply the 6-Month Rule: <6 mo left → book an apples-to-apples comparison; >6 mo left → nurture with LinkedIn, newsletter, and quarterly follow-up so you're first in line at month 6. Only ask about a 30/60/90-day out clause IF they share real pain (like slow ticket response)—never if they say 'we're happy.'"
             ],
             [
               "Month-to-Month (m2m)",
-              "'12 CEDs a year'—no lock-in, best time to explore with zero pressure."
+              "Like having '12 CEDs a year'—no lock-in, though the MSP can also drop or change terms. Note: happy m2m accounts with a full stack can actually be harder to move than Break/Fix."
             ],
             [
               "Break/Fix (B/F)",
-              "Reactive fire-truck model; easy to book, harder to win on price."
+              "Paying a 'trunk slammer' time & materials per incident. Easy to position predictable monthly spend and proactive care."
             ],
             [
               "Blocks of Time (BoT)",
-              "Ask Q1: 'How many blocks are left?' & Q2: 'How many do you burn per month?' Watch for minimum-hour billing and DIY hoarding."
+              "Example: paying $2,900 upfront for 20 hours. Ask Q1: 'How many blocks do you have left?' and Q2: 'How many do you burn per month?' A 15-min onsite fix with 1 hr drive each way burns ~2.5 hours!"
             ],
             [
               "Friend, Family, or Client (FFC)",
-              "Hard to displace today, but relationships and service misses change—stay polite."
+              "Hardest to displace ('if they bring donuts on Friday, they won't switch'). Stay polite—people retire, move, or relationships change."
             ]
           ],
           "quickCheck": {
-            "prompt": "A prospect says their MSP contract ends in 10 months and they have no urgent issues. What does the 6-Month Rule say?",
+            "prompt": "A prospect says: 'We're in a 3-year MSP contract with 18 months left, and honestly we have zero issues with them.' Should you ask what their out clause is?",
             "options": [
               {
-                "text": "Push hard to book a sales demo tomorrow.",
-                "ok": false,
-                "why": "At >6 months out without urgent pain, pushing wastes goodwill."
+                "text": "No—they just told you they're happy. Note the CED, ask when they review vendors, and set a quarterly/6-month nurture.",
+                "ok": true,
+                "why": "Exactly! An out clause only makes sense when a prospect already expressed dissatisfaction or pain."
               },
               {
-                "text": "Ask when they begin vendor reviews, get permission to send info, and schedule follow-up 90–120 days out.",
-                "ok": true,
-                "why": "Spot on—protects the relationship and lands right in their buying window."
+                "text": "Yes—always push them to check their 30-day termination clause right away.",
+                "ok": false,
+                "why": "Pushing an exit clause when there is zero pain sounds pushy and tone-deaf."
               }
             ]
           }
         },
         {
-          "title": "Co-Managed (Hybrid) Combinations",
-          "summary": "Many companies mix one Internal setup with one Outsourced setup.",
-          "points": [
-            [
-              "Common examples",
-              "Internal Individual + Outsource m2m · Internal DIY + Outsource Break/Fix · Internal Individual + Outsource BoT."
-            ],
-            [
-              "How to handle it",
-              "Identify both halves and blend the matching talking points."
-            ]
-          ]
+          "title": "3. Co-Managed (Hybrid) & Software Waste Example",
+          "explain": "Many businesses combine an internal setup with an outsourced setup (e.g., Internal Individual + Outsource m2m or BoT). Another great MSP value angle is remediating forgotten software/cloud licenses—just like realizing you have 3 streaming subscriptions at home, companies keep paying for 30 Microsoft 365 licenses when only 27 staff remain.",
+          "callout": {
+            "label": "REAL-WORLD HOOK",
+            "text": "\"A lot of teams we talk to end up paying for 30 licenses when only 27 people are still there—an MSP catches and cleans that up automatically.\""
+          }
         }
       ],
       "scene": "A prospect says they are in an annual MSP contract that renews in 10 months, and another says they pre-buy 20-hour Blocks of Time.",
@@ -1177,7 +1388,8 @@ const ONBOARDING={
         "blocks-of-time",
         "corporate-it",
         "break-fix"
-      ]
+      ],
+      "whyItMatters": "Around 9 out of 10 companies you call already have an IT setup—either internal staff, an MSP under contract, or an informal arrangement. Identifying which of the 9 setups they use tells you immediately what to ask (and what NOT to ask, like pushing an out clause when they have zero pain)."
     },
     {
       "id": "linkedin-profile-brand",
@@ -1187,70 +1399,63 @@ const ONBOARDING={
       "subtitle": "Build a credible profile before prospects look you up.",
       "cards": [
         {
-          "title": "Why LinkedIn + Cold Calling Work Together",
-          "summary": "LinkedIn warms up your cold calls—prospects check who you are before calling back.",
+          "title": "1. Fix Your Banner, Contact Info & Privacy Settings First",
+          "explain": "LinkedIn is not Facebook or Instagram. Keep your profile clean, searchable, and easy to verify:",
           "points": [
             [
-              "82% lookup rate",
-              "82% of buyers look up providers on LinkedIn before responding to outreach."
+              "Banner",
+              "Use a clean tech backdrop or your assigned company/OSR logo—never a personal photo with your dog or vacation."
             ],
             [
-              "82% trust factor",
-              "Buyers trust companies more when they see active, helpful social presence."
+              "Business Email in Contact Info",
+              "Add your actual company email (never Hotmail/personal). If someone tries to connect and LinkedIn asks for your email—or wants to verify you really work for the MSP—they'll walk away if it's missing."
             ],
             [
-              "Multi-channel rule",
-              "LinkedIn augments your calls and emails—never use it as your only touchpoint."
+              "Open connection settings",
+              "Check your Privacy settings so new prospects aren't blocked from sending you a connection request or message."
+            ],
+            [
+              "URL & Review",
+              "Set a custom profile URL (linkedin.com/in/your-name) and run a free check on resumeworded.com."
             ]
           ]
         },
         {
-          "title": "Your 4-Part Profile Checklist",
-          "summary": "Treat your LinkedIn profile like a clean, mobile-friendly landing page.",
-          "points": [
-            [
-              "Photo",
-              "Clear, smiling headshot looking at the camera—no selfies, hats, or sunglasses."
-            ],
-            [
-              "Headline (≤120 chars)",
-              "State who you help and your value proposition—not just your default job title."
-            ],
-            [
-              "About (Mobile-ready)",
-              "Short 2–3 sentence paragraphs + Expertise keywords (Managed Services, Cloud, Security Assessment, Infrastructure)."
-            ],
-            [
-              "Proof & Polish",
-              "Quantifiable Experience bullets, top 3 Skills, Recommendations, custom URL, and a free check on resumeworded.com."
-            ]
-          ]
+          "title": "2. Before vs. After: What a Strong MSP Profile Looks Like",
+          "explain": "Treat your profile like a mobile-friendly landing page. Compare a weak default profile against a strong MSP sales profile:",
+          "example": {
+            "title": "PROFILE MAKEOVER · HEADLINE, ABOUT & EXPERIENCE",
+            "situation": "Prospect clicks your name after a cold call or connection invite.",
+            "bad": "Headline: 'SDR at OSR Manage' | About: (blank) | Experience: 'Making cold calls and booking meetings.'",
+            "good": "Headline: 'Helping Growing Businesses Simplify IT, Cloud & Cybersecurity | Business Development at [Assigned MSP]' | About: 'I partner with business owners and operations leaders to keep technology reliable—connecting teams with Managed IT, M365, BDR, and Security guidance. Expertise: Managed Services · Co-Managed IT · Infrastructure · Security Assessments.' | Experience: Quantified outreach (40+ targeted decision-makers weekly) & co-managed IT discovery.",
+            "why": "In 5 seconds on a phone screen, the prospect sees who you help, that you're credible, and why talking to you is relevant."
+          },
+          "mockup": {
+            "banner": "OSR MANAGE · MANAGED IT & CYBERSECURITY PARTNER",
+            "initials": "DM",
+            "name": "Daniel Murphy · 1st",
+            "headline": "Helping Growing Businesses Simplify IT, Cloud & Cybersecurity | Business Development at [Assigned MSP]",
+            "email": "dmurphy@assignedmsp.com",
+            "url": "linkedin.com/in/daniel-murphy-it",
+            "about": "I partner with business owners and operations leaders to keep technology reliable—connecting teams with Managed IT, Microsoft 365, BDR, and Security guidance. Expertise: Managed Services · Co-Managed IT · Infrastructure · Security Assessments.",
+            "experience": "Business Development · [Assigned MSP] — Partnering with internal IT teams and executives on co-managed support, licensing cleanup, and IT roadmaps."
+          }
         },
         {
-          "title": "Connections vs. Followers",
-          "summary": "Knowing the difference keeps you from wasting outreach steps.",
-          "points": [
-            [
-              "Connecting (2-way)",
-              "Mutual acceptance unlocks direct messaging (up to 30,000 connections). Pending invites expire after 6 months."
-            ],
-            [
-              "Following (1-way)",
-              "Unlimited; great for learning from thought leaders or letting prospects see your posts before connecting—no direct messaging unless Open Profile."
-            ]
-          ],
+          "title": "3. Connections vs. Followers & Real-World Posting",
+          "explain": "Connecting is mutual and unlocks standard DMs (up to 30,000; pending invites expire after 6 months). Following is one-way and unlimited. Aim to post ~3 times a week mixing company insights (e.g., 'New year, new goals—is your IT ready?' or catching unused software licenses) with human moments (team events, Chamber mixers, or your new-employee spotlight). Keep blurbs short—people don't read walls of text on LinkedIn.",
           "quickCheck": {
-            "prompt": "You follow a VP of Operations on LinkedIn, but they haven't connected back. Can you send them a standard direct message?",
+            "prompt": "Why should you put your assigned company email in LinkedIn Contact Info instead of a personal Hotmail/Gmail?",
             "options": [
               {
-                "text": "No—direct messaging requires a mutual connection (unless you use InMail or they have an Open Profile).",
+                "text": "It proves you represent the company and prevents prospects from getting blocked if LinkedIn asks for your email to connect.",
                 "ok": true,
-                "why": "Correct! Following is one-way; connecting is what unlocks standard messaging."
+                "why": "Exactly—if LinkedIn asks for an email to verify a connection and yours isn't there, prospects give up."
               },
               {
-                "text": "Yes, following automatically unlocks unlimited DMs.",
+                "text": "Because LinkedIn deletes accounts that use personal email.",
                 "ok": false,
-                "why": "Following only shows their public updates in your feed."
+                "why": "LinkedIn doesn't delete it, but prospects can't verify you or bypass connection blocks."
               }
             ]
           }
@@ -1299,7 +1504,8 @@ const ONBOARDING={
         "icp",
         "positioning",
         "referral"
-      ]
+      ],
+      "whyItMatters": "Before a prospect returns your call or accepts your invite, 82% check you on LinkedIn. Worse: if your privacy settings block strangers or your business email isn't in Contact Info, prospects and managers literally can't connect with you if LinkedIn asks for your email!"
     },
     {
       "id": "linkedin-outreach-cadence",
@@ -1309,74 +1515,53 @@ const ONBOARDING={
       "subtitle": "Connect first, personalize briefly, and earn a conversation without pitching too soon.",
       "cards": [
         {
-          "title": "First Contact: Connect First, Pitch Never",
-          "summary": "Earn the connection before you ever ask for a meeting.",
-          "points": [
-            [
-              "Use a real hook",
-              "Mention a mutual connection, a shared group, an event, or a post they wrote."
-            ],
-            [
-              "Target smartly",
-              "Use Boolean search or Sales Navigator to build focused lists of ~40 decision-makers."
-            ]
-          ],
-          "callout": {
-            "label": "CONNECTION NOTE EXAMPLE",
-            "text": "\"Hi [Name], I noticed we share a mutual connection in [Name] and both work in [Industry]. Would love to connect and follow your work.\""
+          "title": "1. First Contact: Connect First, Pitch Never",
+          "explain": "Use standard or Boolean search (and Sales Navigator if available) to find ~40 target contacts per list. Your connection request has one job: get accepted. Never pitch a product or ask for a meeting in the invite—give a genuine, brief reason to connect.",
+          "example": {
+            "title": "IN PRACTICE · CONNECTION REQUEST TEMPLATES",
+            "bad": "'Hi John, we are a top MSP offering 24/7 help desk and cybersecurity. Let's jump on a 15-min call!'",
+            "good": "'Hi John, I noticed we share a mutual connection in Matthew and both work in the manufacturing space. I'd love to connect and follow your work at XYZ Company.'",
+            "why": "Short, personal, zero pressure—it shows you actually looked at their profile."
           }
         },
         {
-          "title": "Second Contact: The 3-Attempt Sequence",
-          "summary": "Once they accept, send short, spaced messages under 50 words.",
+          "title": "2. Second Contact: The 3-Attempt Sequence (<50 Words)",
+          "explain": "Once they accept, run a spaced 3-attempt messaging sequence—each message brief (<50 words), polite, and focused on them rather than a product brochure:",
           "points": [
             [
               "Attempt 1 (Opener)",
-              "Thank them for connecting and ask if they're open to a 15-min intro call."
+              "Thank them for connecting, share a brief observation or commonality, and ask if they're open to a 15-min intro call."
             ],
             [
               "Attempt 2 (Circle back)",
-              "Reference mutual connections or shared industry context."
+              "Reference your mutual connection or industry context and ask again if they'd be open to a quick chat."
             ],
             [
               "Attempt 3 (Final check-in)",
-              "Polite final note naming one specific area where you might help."
-            ],
-            [
-              "Anatomy of a great message",
-              "First Name + who you are + commonality + observation + optional resource + 1 question + openness to talk."
-            ]
-          ]
-        },
-        {
-          "title": "Do’s, Don’ts & InMail Limits",
-          "summary": "Keep outreach human, brief, and respectful.",
-          "points": [
-            [
-              "Do",
-              "Personalize the greeting, ask about their business first, ask for openness to talk (not 'do you have time'), and share useful articles."
-            ],
-            [
-              "Don't",
-              "Send canned walls of text (>50 words), nag, or rely solely on LinkedIn."
-            ],
-            [
-              "InMail credits",
-              "Free (0), Premium (15/mo), Sales Navigator (20/mo), Team (30/mo). Replies within 90 days refund your credit."
+              "Acknowledge busy schedules, name one specific topic (e.g., IT roadmap or support coverage), and offer a low-pressure exit."
             ]
           ],
+          "example": {
+            "title": "IN PRACTICE · FIRST MESSAGE AFTER CONNECTING",
+            "good": "'Hi John — thanks for connecting! Saw XYZ Company is expanding this year. Would you be open to a brief 15-minute intro call next week to learn about your business and see if our IT team could ever be a helpful resource?'",
+            "why": "Under 50 words, personalized observation, and asks for openness to talk—not demanding their calendar."
+          }
+        },
+        {
+          "title": "3. Do’s, Don’ts & InMail Credits",
+          "explain": "Keep every message human: personalize the greeting/subject line, ask about their business before talking about yours, offer a helpful article when relevant, and never nag. If you use InMail (for non-connections): Free accounts get 0 credits, Premium gets 15/mo, Sales Navigator gets 20/mo, and Team gets 30/mo. You cannot send a second InMail until they reply, and replies within 90 days refund your credit.",
           "quickCheck": {
-            "prompt": "Which phrase works best at the end of a LinkedIn follow-up message?",
+            "prompt": "Which closing line works best in a cold LinkedIn message?",
             "options": [
               {
-                "text": "'Let me know if you'd be open to a brief 15-minute intro call next week.'",
+                "text": "'Let me know if you'd be open to a quick 15-minute intro call.'",
                 "ok": true,
-                "why": "Low-pressure, respectful, and asks for openness rather than demanding time."
+                "why": "Low-pressure and respectful—asks for openness rather than pushing."
               },
               {
-                "text": "'Here is our 10-service brochure—when can we do a 45-minute demo?'",
+                "text": "'Send me your calendar link so I can book a 45-minute demo.'",
                 "ok": false,
-                "why": "Too pushy and long for a first LinkedIn message."
+                "why": "Too aggressive for a cold message before rapport is built."
               }
             ]
           }
@@ -1425,7 +1610,8 @@ const ONBOARDING={
         "cta",
         "permission",
         "active-listening"
-      ]
+      ],
+      "whyItMatters": "Nobody replies to a 200-word copy-paste sales pitch on LinkedIn. If you pitch in the connection request or send walls of text, you get ignored or blocked. Here is the exact 2-step sequence that turns cold connections into real conversations."
     },
     {
       "id": "linkedin-weekly-rhythm",
@@ -1435,60 +1621,65 @@ const ONBOARDING={
       "subtitle": "Stay visible with a Monday–Friday rhythm that builds trust.",
       "cards": [
         {
-          "title": "Your Monday–Friday Content Rhythm",
-          "summary": "Consistent, helpful posting keeps your name familiar when prospects see your call.",
+          "title": "1. The Monday–Friday Posting Cadence",
+          "explain": "Aim to post every other day (or follow the 5-day rhythm below), include real photos of people or your team, and always reply to comments to boost visibility:",
           "points": [
             [
               "Motivational Monday",
-              "Thought-provoking quote positioning you as a business partner, not just a rep."
+              "A thought-provoking quote that positions you as a business partner, not just an IT rep."
             ],
             [
               "Tech Tip Tuesday",
-              "Short cybersecurity tip (MFA, hovering over links, password managers) or the 3 Rs: Reduce attack surfaces, Replace end-of-support devices, Recover quickly."
+              "One practical cybersecurity tip (turn on MFA, hover over phishing links, use a password manager) or the 3 Rs of Cybersecurity: Reduce attack surfaces, Replace end-of-support devices, Recover quickly."
             ],
             [
               "Industry Wednesday",
-              "A short stat or insight relevant to the industries you prospect."
+              "A short statistic or insight tied to a specific industry you prospect."
             ],
             [
               "Tech Tip Thursday",
-              "4 core habits: avoid/report phishing, strong passwords, MFA, update software (+ backups & logging)."
+              "Four core habits everyone should take: avoid/report phishing, strong passwords, MFA, and update software (+ backups, encryption, and logging)."
             ]
           ]
         },
         {
-          "title": "Friday Engagement & Cybersecurity Myths",
-          "summary": "Use Friday polls to spark real conversations without sounding alarmist.",
+          "title": "2. Friday Engagement Polls (Busting Cybersecurity Myths)",
+          "explain": "End the week with a one-click LinkedIn Poll that educates small-business owners and invites comments without fear-mongering:",
           "points": [
             [
-              "Myth 1: 'We're too small'",
-              "Over 40% of cyberattacks target small businesses."
+              "Myth 1: 'We're too small to be targeted'",
+              "Reality: Over 40% of cyberattacks hit small businesses."
             ],
             [
-              "Myth 2: 'Our IT guy handles it'",
-              "Day-to-day IT maintenance is not 24/7 security monitoring."
+              "Myth 2: 'Our IT guy handles everything'",
+              "Reality: Day-to-day IT maintenance is not 24/7 security monitoring."
             ],
             [
-              "Myth 3: 'Antivirus & firewall are enough'",
-              "Phishing and stolen credentials bypass basic perimeter tools."
+              "Myth 3: 'Antivirus & firewalls are enough'",
+              "Reality: Phishing and stolen credentials bypass basic perimeter tools."
             ],
             [
               "Myth 4: 'We have cyber insurance'",
-              "Insurance pays after the damage—it doesn't prevent downtime."
+              "Reality: Insurance pays after the damage—it doesn't prevent downtime."
             ]
           ],
+          "example": {
+            "title": "IN PRACTICE · FRIDAY POLL POST",
+            "good": "'Quick Friday poll for business owners: Which cybersecurity myth puts companies most at risk? (A) We're too small (B) Our IT guy handles it (C) Antivirus is enough (D) Cyber insurance covers us'",
+            "why": "Polls are easy to vote on, spark real debate in the comments, and give you natural follow-up hooks."
+          },
           "quickCheck": {
-            "prompt": "Why do Friday myth polls work better than 'Book a call with us' posts?",
+            "prompt": "A prospect comments on your poll: 'We have cyber insurance so we're covered.' What's the real distinction?",
             "options": [
               {
-                "text": "They educate prospects, invite one-click engagement, and start natural conversations.",
+                "text": "Insurance helps pay after an incident, but it doesn't prevent downtime or data loss.",
                 "ok": true,
-                "why": "Engagement builds visibility and warms up future calls."
+                "why": "Clean, factual distinction without scare tactics."
               },
               {
-                "text": "Because LinkedIn bans mentioning IT services on Fridays.",
+                "text": "Tell them cyber insurance is completely useless.",
                 "ok": false,
-                "why": "LinkedIn doesn't ban it—pure promo posts just get ignored."
+                "why": "Never dismiss their safeguards—clarify prevention vs. financial recovery."
               }
             ]
           }
@@ -1538,7 +1729,8 @@ const ONBOARDING={
         "mfa",
         "ransomware",
         "backup"
-      ]
+      ],
+      "whyItMatters": "Posting consistently means prospects see helpful, human content from you instead of a blank profile—warming up your cold calls without sounding salesy. Here is OSR's exact Monday-to-Friday rhythm."
     },
     {
       "id": "discovery",
