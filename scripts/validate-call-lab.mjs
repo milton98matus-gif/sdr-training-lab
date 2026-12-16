@@ -5,8 +5,8 @@ import {createRequire} from 'node:module';
 function load(name){const ctx={module:{exports:{}}};vm.runInNewContext(fs.readFileSync(new URL('../public/lab/'+name,import.meta.url),'utf8'),ctx);return JSON.parse(JSON.stringify(ctx.module.exports));}
 const {calls}=load('call-lab-data.js');
 const {ACTIONS}=load('msp-cases.js');
-assert.equal(calls.length,3);
-assert.equal(new Set(calls.map(c=>c.id)).size,3);
+assert.equal(calls.length,10);
+assert.equal(new Set(calls.map(c=>c.id)).size,10);
 let paths=0,positions=new Set();
 for(const call of calls){
  const seen=new Set(),depths=[];
@@ -52,4 +52,4 @@ const runtime=fs.readFileSync(new URL('../public/lab/call-lab.js',import.meta.ur
 assert(runtime.includes("const KEY='sdr-call-lab-preview-v1'"));
 assert(!runtime.includes("setItem('sdr-lab-msp-v2'"));
 assert(!runtime.includes("setItem('sdr-lab-v1'"));
-console.log(`PASS: 3 call graphs, ${paths} complete paths, exact decision ranges, contact boundaries, independent local progress, syntax, and no external data flows.`);
+console.log(`PASS: 10 call graphs, ${paths} complete paths, exact decision ranges, contact boundaries, independent local progress, syntax, and no external data flows.`);
