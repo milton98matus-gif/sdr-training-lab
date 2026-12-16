@@ -67,7 +67,7 @@ const PortalExperience = (() => {
 
       d.innerHTML = `
         <div class="dialog-top">
-          <span class="eyebrow">L&amp;D-SDRlab · PERSONAL LEARNING HUB</span>
+          <span class="eyebrow">MSP LAB · PERSONAL LEARNING HUB</span>
           ${!required ? '<button class="icon-button" data-portal="close-profile" aria-label="Close profile">×</button>' : ''}
         </div>
         
@@ -196,7 +196,7 @@ const PortalExperience = (() => {
 
   const steps = [
     { title: 'Set up your profile', icon: 'person', body: 'Confirm your real first and last name and your assigned client MSP account. Your administrator confirms it.', action: 'Open my profile', button: 'profile' },
-    { title: 'Follow your learning route', icon: 'book', body: 'Start here shows your next lesson or exercise. MSP Foundations explains support, cloud, coordination, security and business outcomes.', action: 'Continue my training', href: '#onboarding' },
+    { title: 'Follow your learning route', icon: 'book', body: 'Start here shows your next lesson or exercise. Foundations covers MSP core, IT support models, talk tracks, and LinkedIn social selling.', action: 'Continue my training', href: '#onboarding' },
     { title: 'Practice a useful decision', icon: 'phone', body: 'Use Practice lab for a single moment, Find the Opportunity for a short mission, and Call Lab for a complete branching conversation.', action: 'Try a short mission', href: '#game' },
     { title: 'Submit and use the feedback', icon: 'check', body: 'Written drafts are saved in this browser until you submit. Read the coaching, make a concrete adjustment and submit a new attempt.', action: 'Open the practice lab', href: '#lab' },
     { title: 'Check what you have completed', icon: 'planning', body: 'Training record shows submitted work, feedback and observed portal time. Ask for help from Start here if a concept is unclear.', action: 'Open my training record', href: '#training' }

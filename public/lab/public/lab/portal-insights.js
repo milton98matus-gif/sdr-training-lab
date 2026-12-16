@@ -192,7 +192,7 @@ const PortalTime = (() => {
   let user = null, period = 'all', periodStart = null, periodEnd = Date.now(), rows = [], cursor = null, summary = null, analytics = null, busy = false, exporting = false, problem = '', generation = 0, historyOpen = false;
   const sectionNames = {
     onboarding: 'Start here',
-    foundations: 'MSP Foundations',
+    foundations: 'Foundations',
     lab: 'Practice lab',
     calllab: 'Call Lab',
     progress: 'My progress',
@@ -235,7 +235,7 @@ const PortalTime = (() => {
       el.innerHTML = '<section class="content-card portal-time-card"><p class="report-muted">No portal sessions recorded yet in this window.</p></section>';
       return;
     }
-    el.innerHTML = '<section class="content-card portal-time-card"><div class="report-section-heading"><div><span class="eyebrow">PORTAL PRESENCE</span><h2>Time spent learning in L&amp;D-SDRlab</h2></div></div><div class="portal-executive-stats"><div><span>Connected portal time</span><strong>' + duration(summary.connectedMs) + '</strong><small>Active portal sessions</small></div><div><span>Visible and focused</span><strong>' + duration(summary.visibleMs) + '</strong><small>Window focused</small></div><div><span>Recent interaction</span><strong>' + duration(summary.interactionMs) + '</strong><small>2-minute idle threshold</small></div></div>' + breakdown() + '</section>';
+    el.innerHTML = '<section class="content-card portal-time-card"><div class="report-section-heading"><div><span class="eyebrow">PORTAL PRESENCE</span><h2>Time spent learning in MSP Lab</h2></div></div><div class="portal-executive-stats"><div><span>Connected portal time</span><strong>' + duration(summary.connectedMs) + '</strong><small>Active portal sessions</small></div><div><span>Visible and focused</span><strong>' + duration(summary.visibleMs) + '</strong><small>Window focused</small></div><div><span>Recent interaction</span><strong>' + duration(summary.interactionMs) + '</strong><small>2-minute idle threshold</small></div></div>' + breakdown() + '</section>';
   }
 
   async function load(more = false) {
