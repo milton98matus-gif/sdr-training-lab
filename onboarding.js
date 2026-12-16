@@ -39,31 +39,49 @@ function route(){
  }
 function foundations(){
   const us=UNITS.filter(u=>u.phase==='foundations');
+  const topicMeta={
+   'MSP Core':'Why you start here: Learn what an MSP actually delivers (support, cloud, backups, security) and how technical services translate into business outcomes.',
+   'IT Support Models & Talk Tracks':'Why this comes next: Every prospect already has an IT setup. Recognizing whether they use Break/Fix, an internal tech, or another MSP tells you exactly what to ask and say.',
+   'Social Selling & LinkedIn':'Why this completes your toolkit: 82% of buyers check you on LinkedIn before replying. Warm up cold calls with a credible profile, short outreach, and weekly visibility.'
+  };
   const topics=[];const byTopic=new Map();
   us.forEach(u=>{const t=u.topic||'MSP Core';if(!byTopic.has(t)){byTopic.set(t,[]);topics.push(t);}byTopic.get(t).push(u);});
   let idx=0;
-  const topicCards=topics.map(t=>{
+  const roadmap='<div class="ob-roadmap-strip">'+
+   '<div class="ob-roadmap-step"><span>Step 1 · Foundation</span><strong>MSP Core</strong><p>Understand the services and business value behind managed IT.</p></div>'+
+   '<div class="ob-roadmap-step"><span>Step 2 · Call Strategy</span><strong>Support Models &amp; Talk Tracks</strong><p>Identify how the prospect handles IT today and match the right talk track.</p></div>'+
+   '<div class="ob-roadmap-step"><span>Step 3 · Multi-Channel</span><strong>Social Selling &amp; LinkedIn</strong><p>Use LinkedIn profile, messaging, and weekly cadence to boost call results.</p></div>'+
+   '</div>';
+  const topicCards=topics.map((t,ti)=>{
    const list=byTopic.get(t),done=list.filter(u=>data.checks[u.id]?.aligned).length;
-   return '<details class="content-card" open><summary>'+h(t)+' · '+done+' / '+list.length+'</summary><div class="ob-unit-list">'+list.map(u=>{idx++;return '<button data-ob-unit="'+u.id+'"><span class="ob-unit-icon '+(data.checks[u.id]?.aligned?'checked':'')+'">'+(data.checks[u.id]?.aligned?'✓':idx)+'</span><span><strong>'+h(u.title)+'</strong><small>'+h(u.subtitle)+'</small></span><span>Open →</span></button>';}).join('')+'</div></details>';
+   const why=topicMeta[t]?'<p class="ob-topic-why">'+h(topicMeta[t])+'</p>':'';
+   return '<details class="content-card" open><summary>Topic '+(ti+1)+' · '+h(t)+' ('+done+' / '+list.length+' complete)</summary>'+why+'<div class="ob-unit-list">'+list.map(u=>{idx++;return '<button data-ob-unit="'+u.id+'"><span class="ob-unit-icon '+(data.checks[u.id]?.aligned?'checked':'')+'">'+(data.checks[u.id]?.aligned?'✓':idx)+'</span><span><strong>'+h(u.title)+'</strong><small>'+h(u.subtitle)+'</small></span><span>Open →</span></button>';}).join('')+'</div></details>';
   }).join('');
-  return '<div class="page-heading"><div><span class="eyebrow">FOUNDATIONS · FOR SDRs</span><h1>Know the business, the talk tracks, and the outreach.</h1><p>Explore MSP core concepts, IT support models, and LinkedIn social selling organized by topic.</p></div></div>'+
+  return '<div class="page-heading"><div><span class="eyebrow">FOUNDATIONS · STEP-BY-STEP</span><h1>Understand the why, see real examples, then practice.</h1><p>Follow these three topics in order before jumping into Practice Lab scenarios. Each lesson explains why it matters on a real call.</p></div></div>'+
+   roadmap+
    topicCards+
    LearningPath.serviceMap()+
-   LearningPath.teachback()+'<p class="ob-caption">Build SDR fluency. Use the approved client brief for actual commitments; route detailed technical design, scope and pricing to the appropriate specialist.</p>'+sourcePanel();
+   LearningPath.teachback()+'<p class="ob-caption">Build SDR &amp; BDR fluency. Use the approved client brief for actual commitments; route detailed technical design, scope and pricing to the appropriate specialist.</p>'+sourcePanel();
  }
 function lesson(){
   const u=unit,c=data.checks[u.id],phase=PHASES.find(p=>p.id===u.phase),saved=readLocal('check:'+u.id);
   const choices=retry?(saved||[]):(c?.choices||saved||[]),example=LearningPath.lessonExample(u),reviewing=!!c&&!retry;
   const tabs='<div class="lp-lesson-stage" aria-label="Lesson stages">'+[['read','1 · Learn'],['example','2 · See an example'],['practice','3 · Try it yourself']].map(([id,label])=>'<button data-ob-stage="'+id+'" '+(lessonStage===id?'aria-current="step"':'')+'>'+label+'</button>').join('')+'</div>';
   let body='';
-  if(lessonStage==='read')body=(u.id==='companies'?companyMarks():'')+'<div class="ob-lesson-cards">'+u.cards.map((card,i)=>{
-   const pts=Array.isArray(card.points)?'<ul class="ob-points">'+card.points.map(pt=>Array.isArray(pt)?'<li><strong>'+h(pt[0])+':</strong> '+h(pt[1])+'</li>':'<li>'+h(pt)+'</li>').join('')+'</ul>':'';
-   const sum=card.summary?'<p class="ob-card-summary">'+h(card.summary)+'</p>':'';
-   const bdy=card.body?'<p>'+h(card.body)+'</p>':'';
-   const cal=card.callout?'<div class="ob-callout"><small>'+h(card.callout.label||'KEY TAKEAWAY')+'</small>'+h(card.callout.text)+'</div>':'';
-   const qc=card.quickCheck?'<div class="ob-quick-check" data-qc-box><small>QUICK CHECK · TAP TO TEST YOURSELF</small><p>'+h(card.quickCheck.prompt)+'</p><div class="ob-qc-options">'+card.quickCheck.options.map((o,j)=>'<button type="button" class="ob-qc-btn" data-ob-qc="'+i+'-'+j+'">'+h(o.text)+'</button>').join('')+'</div><div class="ob-qc-feedback" hidden></div></div>':'';
-   return '<section class="content-card"><span class="ob-card-index">0'+(i+1)+'</span><h2>'+h(card.title)+'</h2>'+sum+bdy+pts+cal+qc+'</section>';
-  }).join('')+'</div><div class="lp-lesson-footer"><span class="ob-caption">Next: see how this applies in a conversation.</span><button class="button" data-ob-stage="example">See an example →</button></div>';
+  if(lessonStage==='read'){
+   const isFlow=u.cards.some(c=>c.explain||c.example||c.quickCheck||c.points);
+   const whyBanner=u.whyItMatters?'<div class="ob-why-banner"><small>WHY YOU ARE LEARNING THIS · HOW IT HELPS ON REAL CALLS</small><p>'+h(u.whyItMatters)+'</p></div>':'';
+   body=(u.id==='companies'?companyMarks():'')+whyBanner+'<div class="'+(isFlow?'ob-lesson-flow':'ob-lesson-cards')+'">'+u.cards.map((card,i)=>{
+    const sum=card.summary?'<p class="ob-card-summary">'+h(card.summary)+'</p>':'';
+    const exp=card.explain?'<p class="ob-explain">'+h(card.explain)+'</p>':'';
+    const bdy=card.body?'<p>'+h(card.body)+'</p>':'';
+    const pts=Array.isArray(card.points)?'<ul class="ob-points">'+card.points.map(pt=>Array.isArray(pt)?'<li><strong>'+h(pt[0])+':</strong> '+h(pt[1])+'</li>':'<li>'+h(pt)+'</li>').join('')+'</ul>':'';
+    const ex=card.example?'<div class="ob-example-box"><small>'+h(card.example.title||'REAL-WORLD EXAMPLE')+'</small>'+(card.example.situation?'<div class="ob-example-line"><strong>Situation:</strong> '+h(card.example.situation)+'</div>':'')+(card.example.bad?'<div class="ob-example-line bad"><strong>Weak move:</strong> '+h(card.example.bad)+'</div>':'')+(card.example.good?'<div class="ob-example-line good"><strong>Strong move:</strong> '+h(card.example.good)+'</div>':'')+(card.example.why?'<div class="ob-example-line"><strong>Why it works:</strong> '+h(card.example.why)+'</div>':'')+'</div>':'';
+    const cal=card.callout?'<div class="ob-callout"><small>'+h(card.callout.label||'KEY TAKEAWAY')+'</small>'+h(card.callout.text)+'</div>':'';
+    const qc=card.quickCheck?'<div class="ob-quick-check" data-qc-box><small>QUICK CHECK · TEST YOURSELF BEFORE MOVING ON</small><p>'+h(card.quickCheck.prompt)+'</p><div class="ob-qc-options">'+card.quickCheck.options.map((o,j)=>'<button type="button" class="ob-qc-btn" data-ob-qc="'+i+'-'+j+'">'+h(o.text)+'</button>').join('')+'</div><div class="ob-qc-feedback" hidden></div></div>':'';
+    return '<section class="content-card"><span class="ob-card-index">STEP 0'+(i+1)+'</span><h2>'+h(card.title)+'</h2>'+sum+exp+bdy+pts+ex+cal+qc+'</section>';
+   }).join('')+'</div><div class="lp-lesson-footer"><span class="ob-caption">Next: walk through a full worked example, then pass the knowledge check.</span><button class="button" data-ob-stage="example">See an example →</button></div>';
+  }
   if(lessonStage==='example')body='<section class="lp-worked-example"><span class="eyebrow">WATCH THE REASONING</span><h2>A useful move, explained.</h2><div class="lp-example-move"><strong>The situation</strong><p>'+h(example.scene)+'</p></div><div class="lp-example-move"><strong>A possible response or action</strong><p>'+h(example.move)+'</p><p class="lp-example-why">If the example includes several questions, ask the first useful one and listen before deciding what to ask next.</p></div><div class="lp-example-move"><strong>Why this fits</strong><p class="lp-example-why">'+h(example.why)+'</p></div><div class="lp-boundary"><strong>Keep the boundary visible</strong>'+h(example.boundary)+'</div></section><div class="lp-lesson-footer"><button class="text-button" data-ob-stage="read">← Revisit the concept</button><button class="button" data-ob-stage="practice">Try it yourself →</button></div>';
   if(lessonStage==='practice'){
    body=(reviewing?'<p class="lp-check-summary">'+(c.aligned?'Nice work. These decisions fit the situation.':c.score+' of '+c.maxScore+' decisions fit the reference. Use the explanations below for your next attempt.')+'</p>':'')+'<section class="ob-scene"><span class="eyebrow">YOUR SITUATION</span><p>'+h(u.scene)+'</p></section><section class="content-card ob-checks"><span class="eyebrow">YOUR TURN · '+(lessonQuestion+1)+' / '+u.questions.length+'</span><form id="ob-check-form">'+u.questions.map((item,i)=>'<fieldset '+(i===lessonQuestion?'':'hidden')+'><legend>'+h(item.prompt)+'</legend>'+item.options.map((o,j)=>'<label class="ob-option"><input type="radio" name="question-'+i+'" value="'+j+'" '+(i===lessonQuestion&&!reviewing?'required ':'')+(choices[i]===j?'checked ':'')+(reviewing?'disabled':'')+'><span>'+h(o.text)+'</span></label>').join('')+(reviewing?'<div class="ob-feedback '+(c.choices[i]===item.answer?'correct':'')+'" tabindex="-1"><strong>'+(c.choices[i]===item.answer?'Nicely done — you caught the key point.':'Almost there — let’s sharpen this move.')+'</strong><p>'+h(item.options[c.choices[i]]?.why)+'</p>'+(c.choices[i]!==item.answer?'<p><b>Try this approach:</b> '+h(item.options[item.answer].text)+' '+h(item.options[item.answer].why)+'</p>':'')+'</div>':'')+'</fieldset>').join('')+
