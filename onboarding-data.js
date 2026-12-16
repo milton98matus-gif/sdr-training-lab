@@ -204,16 +204,44 @@ const ONBOARDING={
       "subtitle": "Understand ongoing IT ownership and service models.",
       "cards": [
         {
-          "title": "Managed Service Provider",
-          "body": "A Managed Service Provider (MSP) provides ongoing management and support for agreed parts of a customer’s technology. That can include people’s devices, business systems, networks, cloud services, and security. The agreement defines responsibilities, service hours, exclusions, and how work is requested."
+          "title": "1. Ongoing Management Under an Agreed Scope",
+          "explain": "An MSP (Managed Service Provider) assumes ongoing responsibility for agreed IT functions—such as help desk, 24/7 monitoring, patching, cloud administration, backups, and security—under a defined service agreement. Managed IT does NOT mean unlimited free coverage for every project or hardware purchase.",
+          "points": [
+            [
+              "Proactive core",
+              "Continuous monitoring, maintenance, and vendor coordination between incidents."
+            ],
+            [
+              "Scope boundaries",
+              "Exact hours, onsite visits, and major projects depend on the client MSP's agreement."
+            ]
+          ]
         },
         {
-          "title": "Fully managed, co-managed, break/fix",
-          "body": "Fully managed IT outsources an agreed set of ongoing responsibilities. Co-managed IT shares responsibilities with an internal team. Break/fix is reactive help when something fails. Project work has a defined deliverable, such as a migration. These models can coexist; names alone do not establish scope."
-        },
-        {
-          "title": "Tools support delivery",
-          "body": "Remote Monitoring and Management (RMM) helps a provider monitor and manage devices remotely. A Professional Services Automation (PSA) platform helps organize service work, tickets, and related business processes. Owning a tool or license is different from assigning people to monitor, respond, escalate, and follow through."
+          "title": "2. Full Outsourcing vs. Co-Managed IT",
+          "explain": "Small businesses often outsource all IT to an MSP. Mid-sized companies with internal IT staff often use Co-Managed IT—sharing help desk overflow, after-hours NOC/SOC, or specialized projects.",
+          "example": {
+            "title": "IN PRACTICE · EXPLAINING AN MSP WITHOUT OVERPROMISING",
+            "situation": "Business owner: 'If we hire an MSP, does that mean every IT problem is 100% covered forever?'",
+            "bad": "'Yes, everything is covered 24/7 for one flat price.'",
+            "good": "'An MSP handles the ongoing day-to-day support, monitoring, and maintenance you agree to in the plan—and major projects or special hardware are scoped clearly upfront. What systems matter most to your team right now?'",
+            "why": "Honest about scope while pivoting smoothly into discovery."
+          },
+          "quickCheck": {
+            "prompt": "Does 'Managed IT' automatically include unlimited hardware and every major migration project?",
+            "options": [
+              {
+                "text": "No—coverage depends on the agreed service scope, hours, and project terms.",
+                "ok": true,
+                "why": "Exact scope is always defined in the agreement and confirmed by the specialist."
+              },
+              {
+                "text": "Yes, every MSP includes unlimited free hardware.",
+                "ok": false,
+                "why": "Hardware (like HaaS) and major projects are scoped separately."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We already have someone who fixes computers, and our office manager calls them when something breaks.”",
@@ -260,7 +288,8 @@ const ONBOARDING={
         "co-managed-it",
         "break-fix"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "If you don't know what an MSP actually takes responsibility for—and what stays outside its scope—you risk overpromising on calls or getting stumped when a prospect asks 'So what do you actually do?'"
     },
     {
       "id": "service-map",
@@ -269,16 +298,60 @@ const ONBOARDING={
       "subtitle": "Look beyond cybersecurity.",
       "cards": [
         {
-          "title": "Support and infrastructure",
-          "body": "Common service areas include help desk, employee onboarding and offboarding, device management, servers, networks, connectivity coordination, and vendor management. An MSP may resolve work directly or coordinate with an internet provider or software vendor."
+          "title": "1. The 6 Pillars of an MSP Service Map",
+          "explain": "Most MSP offerings group into six practical areas that solve everyday business friction:",
+          "points": [
+            [
+              "1. User Support & Help Desk",
+              "Day-to-day ticket resolution, onboarding/offboarding, and escalation paths."
+            ],
+            [
+              "2. Devices & Infrastructure (RMM / NOC)",
+              "Monitoring workstations, servers, switches, Wi-Fi, and patching."
+            ],
+            [
+              "3. Cloud & Microsoft 365",
+              "Email, Teams/SharePoint, licensing cleanup, and cloud migrations."
+            ],
+            [
+              "4. Backup & Business Continuity (BDR)",
+              "Tested backups and disaster recovery plans to resume work fast."
+            ],
+            [
+              "5. Cybersecurity",
+              "MFA, endpoint protection (EDR), phishing defense, and security monitoring (SOC)."
+            ],
+            [
+              "6. Advisory & Projects (vCIO)",
+              "IT roadmaps, budgeting, and planned upgrades."
+            ]
+          ]
         },
         {
-          "title": "Cloud, continuity, and protection",
-          "body": "An MSP may manage Microsoft 365 or other cloud environments, permissions, migrations, backups, recovery planning, and security services. Cloud hosting, a software license, and ongoing administration are separate responsibilities."
-        },
-        {
-          "title": "Planning and change",
-          "body": "Some MSPs provide technology roadmaps, budgeting support, lifecycle planning, projects, or strategic guidance such as Virtual Chief Information Officer (vCIO) services. Do not assume every MSP offers everything on this map. Use your assigned brief to confirm the actual portfolio."
+          "title": "2. Listen for the Symptom, Map to the Service",
+          "explain": "You don't need to recite all six pillars on a call. Listen for one pain or change, connect it to the relevant pillar, and ask one focused question.",
+          "example": {
+            "title": "IN PRACTICE · CONNECTING ONE CLUE TO A SERVICE",
+            "situation": "Operations Manager: 'We're hiring 12 people next month and setting up their laptops always takes forever.'",
+            "bad": "'We do help desk, cloud, backups, firewalls, and cybersecurity—let's meet!'",
+            "good": "'User onboarding can slow down a whole launch. Who coordinates laptop setup and Microsoft 365 access for new hires today?'",
+            "why": "Maps their exact clue to User Support & M365 without dumping a full catalog."
+          },
+          "quickCheck": {
+            "prompt": "A prospect says 'We're worried about old software licenses piling up.' Which pillar does that connect to?",
+            "options": [
+              {
+                "text": "Cloud & Microsoft 365 administration / vCIO lifecycle review.",
+                "ok": true,
+                "why": "License management and M365 governance sit right there."
+              },
+              {
+                "text": "Physical office cabling.",
+                "ok": false,
+                "why": "Cabling is infrastructure, not cloud licensing."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We’re not shopping for cybersecurity. We need our new employees productive faster.”",
@@ -321,7 +394,8 @@ const ONBOARDING={
         }
       ],
       "terms": [],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Prospects rarely say 'I need an MSP.' They say 'onboarding new hires takes days' or 'Microsoft 365 is messy.' Mapping what you hear to the 6 core service areas lets you ask smart follow-up questions without lecturing."
     },
     {
       "id": "support-delivery",
@@ -330,16 +404,44 @@ const ONBOARDING={
       "subtitle": "Tickets, priority, escalation, and accountability.",
       "cards": [
         {
-          "title": "The service journey",
-          "body": "A user reports an issue through an approved channel. The team records a ticket, assesses urgency and business impact, assigns ownership, works the issue, escalates when needed, and confirms the result. A major office outage and one user’s low-priority request need different handling."
+          "title": "1. Help Desk, Escalation & Onsite vs. Remote",
+          "explain": "Good support isn't just answering the phone. Most routine issues (password resets, software glitches) are solved remotely via help desk (Level 1–2), while complex server/network issues escalate to senior engineers (Level 3–4) or require local onsite hands.",
+          "points": [
+            [
+              "Response time vs. Resolution time",
+              "Response time is how fast they acknowledge the ticket; resolution time is when work actually resumes."
+            ],
+            [
+              "Coverage hours",
+              "Business-hours support is very different from 24/7/365 NOC monitoring."
+            ]
+          ]
         },
         {
-          "title": "Response is not resolution",
-          "body": "A Service Level Agreement (SLA) defines service commitments in an agreement. A response target means acknowledgment or the agreed initial action; it is not automatically a fixed-time repair. Ask how issues are handled today without promising a resolution time."
-        },
-        {
-          "title": "Coverage has several meanings",
-          "body": "Monitoring can run continuously while live help desk availability is limited to contracted hours. After-hours support may have eligibility or escalation conditions. The MSP manages its staffing and agreed execution; the customer still approves business priorities, budgets, and access."
+          "title": "2. Spot Delivery Friction Without Attacking",
+          "explain": "Ask neutral process questions that let the prospect reveal delays on their own.",
+          "example": {
+            "title": "IN PRACTICE · PROBING SUPPORT DELIVERY",
+            "situation": "Office Manager: 'Yeah, we have an IT guy we call when things break.'",
+            "bad": "'So your response times must be terrible.'",
+            "good": "'When someone on your team has an urgent issue during a busy morning—or when your tech is out—how long does it usually take before they're back up and running?'",
+            "why": "Separates response vs. resolution and exposes coverage gaps naturally."
+          },
+          "quickCheck": {
+            "prompt": "A vendor promises a '15-minute SLA response time.' Does that mean the problem is fixed in 15 minutes?",
+            "options": [
+              {
+                "text": "No—response time is initial acknowledgment/engagement, not guaranteed resolution time.",
+                "ok": true,
+                "why": "Never confuse initial response with full fix time."
+              },
+              {
+                "text": "Yes, SLA response always guarantees a 15-minute fix.",
+                "ok": false,
+                "why": "Complex issues take longer to resolve."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We have 24/7 monitoring, but when someone cannot log in at night, we wait until morning.”",
@@ -385,7 +487,8 @@ const ONBOARDING={
         "sla",
         "help-desk"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Every prospect says 'Our support is fine' until you ask how tickets actually get resolved, who covers after hours, or what happens when an issue escalates. Knowing delivery mechanics helps you ask sharper questions."
     },
     {
       "id": "devices-networks",
@@ -394,16 +497,44 @@ const ONBOARDING={
       "subtitle": "Recognize the service area without diagnosing.",
       "cards": [
         {
-          "title": "Endpoints",
-          "body": "Laptops, desktops, and mobile devices are endpoints. Managing them can include setup, updates, access configuration, troubleshooting, and lifecycle replacement. A new hire waiting for a laptop is a business problem as well as an IT task."
+          "title": "1. Endpoints, Networks & RMM in Plain English",
+          "explain": "An endpoint is any user device connected to business systems (laptops, desktops, tablets, servers). The network (routers, switches, Wi-Fi access points, firewall, ISP line) connects those endpoints to cloud apps and files. RMM (Remote Monitoring & Management) is the software an MSP uses to watch device health and push patches silently in the background.",
+          "points": [
+            [
+              "Patch management",
+              "Keeping OS and apps updated so bugs and security holes don't pile up."
+            ],
+            [
+              "LAN vs. WAN",
+              "LAN is inside one office; WAN/VPN connects multiple sites or remote workers."
+            ]
+          ]
         },
         {
-          "title": "Networks and connectivity",
-          "body": "Office Wi-Fi, switches, firewalls, internet connections, and remote access connect people to applications. A slow application could have many causes. An SDR should explore who is affected, how often, and what work is interrupted, rather than declare the root cause."
-        },
-        {
-          "title": "Vendor coordination",
-          "body": "The MSP may coordinate with internet, software, and hardware providers within its scope. A clear owner can reduce the customer’s coordination burden. That does not mean the MSP controls every third-party outage or can guarantee its repair time."
+          "title": "2. Don't Diagnose—Explore Business Impact",
+          "explain": "Even if a prospect describes slow Wi-Fi or aging servers, never play technician on the phone. Ask how it affects staff and who owns maintaining it.",
+          "example": {
+            "title": "IN PRACTICE · AGING HARDWARE SIGNAL",
+            "situation": "Prospect: 'Our office server is six years old and keeps rebooting.'",
+            "bad": "'You need to virtualize that onto a new SAN with 64GB RAM right away.'",
+            "good": "'When that server reboots mid-day, how many people get kicked out of their work—and do you already have a replacement plan on your roadmap?'",
+            "why": "Explores operational impact and timeline, leaving technical design to the specialist."
+          },
+          "quickCheck": {
+            "prompt": "If a prospect mentions 'slow internet across the warehouse,' should you diagnose whether it's the ISP or an access point?",
+            "options": [
+              {
+                "text": "No—explore how the slowdown impacts operations and route technical diagnosis to a specialist.",
+                "ok": true,
+                "why": "Stay in your SDR/BDR lane: impact + ownership + next step."
+              },
+              {
+                "text": "Yes—tell them to buy a new router before the discovery call.",
+                "ok": false,
+                "why": "Never prescribe hardware on a prospecting call."
+              }
+            ]
+          }
         }
       ],
       "scene": "“Our booking system freezes twice a week, and everyone blames someone else.”",
@@ -446,7 +577,8 @@ const ONBOARDING={
         }
       ],
       "terms": [],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Prospects talk about 'slow Wi-Fi,' 'servers,' and 'new offices.' You don't need to configure a router, but you do need to know what endpoints, networks, and RMM mean so you sound credible."
     },
     {
       "id": "cloud",
@@ -455,16 +587,44 @@ const ONBOARDING={
       "subtitle": "Licenses, administration, identity, and change.",
       "cards": [
         {
-          "title": "Cloud in plain English",
-          "body": "Cloud services provide applications or computing resources through a provider rather than requiring every system to run in the customer’s office. SaaS delivers an application; IaaS provides infrastructure resources. The SDR needs the business context, not a platform-design discussion."
+          "title": "1. Cloud Still Needs Administration & Support",
+          "explain": "Moving email and files to Microsoft 365 or cloud servers (IaaS) eliminates some physical hardware, but someone still has to manage user accounts, permissions, licensing, MFA, migrations, and backups.",
+          "points": [
+            [
+              "Microsoft 365",
+              "Licensing tiers, Teams/SharePoint permissions, and onboarding/offboarding still need active admin."
+            ],
+            [
+              "Cloud migration",
+              "Moving workloads to the cloud requires planning, compatibility checks, and downtime control."
+            ]
+          ]
         },
         {
-          "title": "Having Microsoft 365 is a starting point",
-          "body": "Microsoft 365 provides productivity services and capabilities that depend on the plan and configuration. Someone still needs to manage users, permissions, settings, support, and change. Buying licenses does not by itself describe how those responsibilities are handled."
-        },
-        {
-          "title": "Migration is a project",
-          "body": "Moving email, files, or systems needs planning around access, dependencies, disruption, and responsibilities. Ongoing management after the move is another conversation. Discover a planned change and its business reason; leave architecture and validation to specialists."
+          "title": "2. Handle the 'Everything Is in the Cloud' Brush-Off",
+          "explain": "Acknowledge their setup, then ask who handles user administration, security settings, and licensing cleanup.",
+          "example": {
+            "title": "IN PRACTICE · 'WE USE MICROSOFT 365, WE'RE GOOD'",
+            "situation": "Prospect: 'We moved to Microsoft 365 two years ago, so we don't really have servers to manage.'",
+            "bad": "'Actually, Microsoft 365 isn't backed up and you're vulnerable.'",
+            "good": "'M365 simplifies a lot. When new staff join, someone leaves, or licenses need adjusting, who administers that day to day?'",
+            "why": "Neutral question that uncovers who owns cloud admin and offboarding."
+          },
+          "quickCheck": {
+            "prompt": "A prospect says 'We have Microsoft 365 and 2-step verification.' What does that prove?",
+            "options": [
+              {
+                "text": "Some tools are in place, but support ownership, administration, and wider IT priorities still need context.",
+                "ok": true,
+                "why": "Tools alone don't tell you who manages them."
+              },
+              {
+                "text": "They have zero IT needs.",
+                "ok": false,
+                "why": "M365 still requires ongoing user support, security, and backup."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We’re on Microsoft 365 already. Our finance manager still handles every new account and access issue.”",
@@ -510,7 +670,8 @@ const ONBOARDING={
         "cloud",
         "microsoft-365"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Almost every business uses Microsoft 365 or cloud apps, so prospects often think 'We're in the cloud, we don't need IT.' Knowing what cloud still requires prevents dead-end calls."
     },
     {
       "id": "continuity",
@@ -519,16 +680,44 @@ const ONBOARDING={
       "subtitle": "A copy of data and a workable recovery plan are different.",
       "cards": [
         {
-          "title": "Backup and restore",
-          "body": "A backup preserves copies for recovery. A restore is the process of recovering data or systems. A provider needs to understand what is protected, how often, where copies are kept, and how recovery is tested. An SDR should not request confidential configurations."
+          "title": "1. Backup vs. Business Continuity (BDR / BCDR)",
+          "explain": "A basic backup copies files (sometimes onto a local NAS drive in the same office). Business Continuity & Disaster Recovery (BDR/BCDR) combines off-site/co-location redundancy with tested restore procedures so the business can keep operating during an outage.",
+          "points": [
+            [
+              "Backup copy",
+              "Just having files saved somewhere—useless if never tested or sitting on the same infected network."
+            ],
+            [
+              "Recovery plan",
+              "Defines which critical systems must come back first and how long downtime is tolerable."
+            ]
+          ]
         },
         {
-          "title": "Recovery expectations",
-          "body": "Recovery Point Objective (RPO) concerns how much data loss is tolerable, expressed as a time window. Recovery Time Objective (RTO) concerns the target time to restore operations. You can ask which workflows must resume first and how long the business can reasonably operate without them; specialists validate technical targets."
-        },
-        {
-          "title": "Continuity is a business conversation",
-          "body": "Disaster recovery focuses on restoring technology. Business continuity includes how people keep essential work going during disruption. Internet loss, accidental deletion, hardware failure, and security incidents can all interrupt operations. Do not use a backup claim to promise zero downtime."
+          "title": "2. Ask the Restore Question",
+          "explain": "Don't argue about backup software names. Ask what happens if an essential system stops tomorrow.",
+          "example": {
+            "title": "IN PRACTICE · 'OUR FILES ARE BACKED UP'",
+            "situation": "Owner: 'Yeah, we have backups running every night.'",
+            "bad": "'Which backup software? You probably need our BDR appliance.'",
+            "good": "'Good that you have copies running. If your main server went down tomorrow morning, how long would it take to get the team back to work—and when was the last test restore?'",
+            "why": "Separates having a copy from actual recovery speed."
+          },
+          "quickCheck": {
+            "prompt": "Why is a local backup drive sitting next to the server not a complete disaster recovery plan?",
+            "options": [
+              {
+                "text": "Fire, theft, power surges, or ransomware on the local network can wipe out both the server and the local backup.",
+                "ok": true,
+                "why": "True continuity needs off-site redundancy and tested restores."
+              },
+              {
+                "text": "Because local drives cannot store files.",
+                "ok": false,
+                "why": "They store files, but lack off-site redundancy and tested continuity."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We back everything up. We have never actually tried restoring the scheduling system.”",
@@ -574,7 +763,8 @@ const ONBOARDING={
         "backup",
         "disaster-recovery"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Every business owner says 'We're backed up.' The real question isn't whether copies exist—it's how fast they can recover and keep working if a server fails or ransomware hits."
     },
     {
       "id": "security",
@@ -583,16 +773,48 @@ const ONBOARDING={
       "subtitle": "Acknowledge protection without promising immunity.",
       "cards": [
         {
-          "title": "Security has several layers",
-          "body": "Access controls, updates, endpoint protection, awareness, monitoring, backup, and response planning address different risks. Microsoft 365 and two-step verification can be valuable protections; their presence does not prove every risk or operational responsibility is covered."
+          "title": "1. Layered Security in Plain English",
+          "explain": "Basic antivirus and a firewall are no longer enough on their own. Modern MSPs layer protection across people, devices, and monitoring:",
+          "points": [
+            [
+              "MFA (Multi-Factor Authentication)",
+              "Stops stolen passwords from granting instant access."
+            ],
+            [
+              "EDR & SOC",
+              "EDR detects suspicious behavior on laptops/servers; a 24/7 SOC investigates alerts."
+            ],
+            [
+              "Phishing & Ransomware",
+              "Deceptive emails that trick staff into handing over logins or encrypting company data."
+            ]
+          ]
         },
         {
-          "title": "Business relevance before fear",
-          "body": "Small organizations still depend on technology and data. Size alone does not establish immunity, but it also does not justify telling a particular prospect that an attack is inevitable. Explore their priorities, responsibilities, and any planning needs without using threats to pressure a meeting."
-        },
-        {
-          "title": "Stay within approved scope",
-          "body": "An MSP may offer security services itself or work with specialist partners. Do not claim guaranteed protection, declare a breach, or assess compliance from a short outbound conversation. The SDR can establish whether a scoped specialist discussion is welcome."
+          "title": "2. Educate Without Scare Tactics",
+          "explain": "Never tell a prospect 'You're going to get hacked.' Connect security to compliance, cyber insurance requirements, or operational continuity.",
+          "example": {
+            "title": "IN PRACTICE · 'WE HAVE ANTIVIRUS & CYBER INSURANCE'",
+            "situation": "Prospect: 'We already have antivirus and a cyber insurance policy.'",
+            "bad": "'That won't save you—you're going to get hit with ransomware.'",
+            "good": "'Cyber insurance is smart to have for financial recovery. A lot of carriers now require MFA, EDR, and 24/7 monitoring just to keep coverage valid—who handles those security checks for you today?'",
+            "why": "Respects what they have while opening a practical conversation about prevention and policy compliance."
+          },
+          "quickCheck": {
+            "prompt": "What is the key difference between a NOC and a SOC?",
+            "options": [
+              {
+                "text": "NOC monitors network/server uptime and patches; SOC monitors and responds to cybersecurity threats.",
+                "ok": true,
+                "why": "Clean distinction that shows real MSP fluency."
+              },
+              {
+                "text": "They are two names for the exact same help-desk team.",
+                "ok": false,
+                "why": "Infrastructure uptime (NOC) and security response (SOC) are separate functions."
+              }
+            ]
+          }
         }
       ],
       "scene": "“We use Microsoft 365 and two-step verification, so hackers cannot get us.”",
@@ -638,7 +860,8 @@ const ONBOARDING={
         "mfa",
         "cybersecurity"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Cybersecurity is one of the strongest openers for MSPs—especially with rising AI phishing and ransomware. The key is educating without sounding like a fear-mongering salesperson."
     },
     {
       "id": "business-value",
@@ -647,16 +870,48 @@ const ONBOARDING={
       "subtitle": "Explain the outcome and the conditions.",
       "cards": [
         {
-          "title": "Capacity and coordination",
-          "body": "An MSP can provide a team and an agreed service process so a customer has less day-to-day staffing and vendor coordination to manage. The provider takes responsibility for its people and agreed execution. Scope, escalation routes, and accountability still need to be clear."
+          "title": "1. Feature → Operational Impact → Business Value",
+          "explain": "Whenever you mention an IT service, translate it one step further into what it means for the owner, finance lead, or operations team:",
+          "points": [
+            [
+              "24/7 Monitoring (Feature)",
+              "Catches failing drives or alerts overnight → Prevents surprise morning downtime (Value)."
+            ],
+            [
+              "Predictable Monthly Fee (Feature)",
+              "Replaces erratic hourly bills → Easier budgeting and cost control (Value)."
+            ],
+            [
+              "Co-Managed Overflow (Feature)",
+              "Absorbs L1/L2 tickets → Frees internal IT or managers for strategic growth (Value)."
+            ]
+          ]
         },
         {
-          "title": "Cost and coverage",
-          "body": "Potential value can include more predictable spending, access to broader skills, or less management overhead. Savings and 24/7 live support depend on the actual offer and the customer’s baseline. Do not guarantee a lower bill or continuous coverage from the MSP label alone."
-        },
-        {
-          "title": "Use the prospect’s words",
-          "body": "If a manager spends Fridays chasing ticket updates, explore the time and ownership problem. If an internal IT team is planning a migration, explore capacity and priorities. Relate one approved capability to the stated situation instead of reciting a full service catalog."
+          "title": "2. Keep Claims Grounded",
+          "explain": "Connect capabilities to potential benefits without inventing unapproved ROI numbers or guaranteeing 100% immunity.",
+          "example": {
+            "title": "IN PRACTICE · TRANSLATING VALUE",
+            "situation": "Prospect asks: 'Why would we switch from our current setup to a managed service?'",
+            "bad": "'We guarantee zero downtime and 40% cost savings in month one.'",
+            "good": "'Instead of reacting when staff get stuck and paying surprise hourly bills, you get proactive monitoring and a predictable monthly plan so your team stays focused on their real work.'",
+            "why": "Clear, believable value without unapproved guarantees."
+          },
+          "quickCheck": {
+            "prompt": "Which statement is an honest, value-focused positioning line?",
+            "options": [
+              {
+                "text": "'Proactive support helps reduce repeat interruptions and keeps IT costs predictable.'",
+                "ok": true,
+                "why": "Grounded, clear, and focused on business outcomes."
+              },
+              {
+                "text": "'We guarantee you will never have an IT issue or pay extra again.'",
+                "ok": false,
+                "why": "Never make absolute guarantees."
+              }
+            ]
+          }
         }
       ],
       "scene": "“Our IT manager is good, but vacations are difficult and projects stop whenever support requests pile up.”",
@@ -699,7 +954,8 @@ const ONBOARDING={
         }
       ],
       "terms": [],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Prospects don't buy 'RMM agents' or 'patching.' They buy less downtime, predictable budgets, faster onboarding, and peace of mind. This lesson connects technical features to real business outcomes."
     },
     {
       "id": "assessments",
@@ -708,16 +964,44 @@ const ONBOARDING={
       "subtitle": "Earn interest through a clear, permission-based scope.",
       "cards": [
         {
-          "title": "A reason for a second opinion",
-          "body": "An assessment can help clarify the current environment, identify areas to investigate, or support planning. A trusted incumbent and a second opinion can coexist. Do not claim that every assessment will uncover weaknesses or require a provider change."
+          "title": "1. What an Assessment Is (And Isn't)",
+          "explain": "A third-party IT network or security risk assessment gives leadership an objective baseline of vulnerabilities, aging hardware, licensing waste, and backup gaps. It is a scoped review—not an automatic contract to switch providers.",
+          "points": [
+            [
+              "Paid vs. Free",
+              "Never assume an assessment is free. Always check your assigned MSP's client brief first."
+            ],
+            [
+              "Second opinion",
+              "Even satisfied prospects sometimes welcome an outside baseline every 2–3 years."
+            ]
+          ]
         },
         {
-          "title": "Different reviews answer different questions",
-          "body": "An IT review, security assessment, vulnerability scan, penetration test, and compliance review have different scopes. Do not use the labels interchangeably or promise testing the MSP has not approved. Access and testing require appropriate authorization."
-        },
-        {
-          "title": "Confirm the offer",
-          "body": "Know from your campaign brief whether the client’s assessment is paid or free before making the call—for example, Athens Micro only offers paid assessments. State the fee structure clearly, then sell why taking the discovery appointment is still worth their time to review scope and priorities."
+          "title": "2. Handling Assessment Fee & Scope Questions",
+          "explain": "If a prospect asks whether the assessment costs anything and your brief doesn't specify, be transparent and offer to confirm exact terms.",
+          "example": {
+            "title": "IN PRACTICE · 'IS THE ASSESSMENT FREE?'",
+            "situation": "Prospect: 'Before I agree to a call, is this security assessment free?'",
+            "bad": "'Yes, assessments are always free intro offers.'",
+            "good": "'I want to give you the exact answer—our team scopes assessments based on environment size, so let me confirm whether there is a fee for your setup before we schedule anything.'",
+            "why": "Protects trust and never invents commercial terms."
+          },
+          "quickCheck": {
+            "prompt": "Your client brief doesn't say whether the third-party assessment is free or paid. A prospect asks. What do you say?",
+            "options": [
+              {
+                "text": "Offer to confirm the exact scope and any fee before they decide.",
+                "ok": true,
+                "why": "Honest, accurate, and keeps credibility intact."
+              },
+              {
+                "text": "Say it's free so they book the meeting.",
+                "ok": false,
+                "why": "Promising 'free' when an MSP charges breaks trust immediately."
+              }
+            ]
+          }
         }
       ],
       "scene": "“If we do a third-party assessment, will you charge us?” Your campaign brief states this client only offers paid assessments.",
@@ -762,7 +1046,8 @@ const ONBOARDING={
       "terms": [
         "third-party-assessment"
       ],
-      "topic": "MSP Core"
+      "topic": "MSP Core",
+      "whyItMatters": "Many MSP campaigns lead with a third-party network or security assessment. Remember Robb's rule: some MSPs offer free assessments and others charge a fee—never guess or promise 'free' unless your approved brief confirms it."
     },
     {
       "id": "breakfix-vs-msp",
@@ -1144,6 +1429,16 @@ const ONBOARDING={
             "bad": "Headline: 'SDR at OSR Manage' | About: (blank) | Experience: 'Making cold calls and booking meetings.'",
             "good": "Headline: 'Helping Growing Businesses Simplify IT, Cloud & Cybersecurity | Business Development at [Assigned MSP]' | About: 'I partner with business owners and operations leaders to keep technology reliable—connecting teams with Managed IT, M365, BDR, and Security guidance. Expertise: Managed Services · Co-Managed IT · Infrastructure · Security Assessments.' | Experience: Quantified outreach (40+ targeted decision-makers weekly) & co-managed IT discovery.",
             "why": "In 5 seconds on a phone screen, the prospect sees who you help, that you're credible, and why talking to you is relevant."
+          },
+          "mockup": {
+            "banner": "OSR MANAGE · MANAGED IT & CYBERSECURITY PARTNER",
+            "initials": "DM",
+            "name": "Daniel Murphy · 1st",
+            "headline": "Helping Growing Businesses Simplify IT, Cloud & Cybersecurity | Business Development at [Assigned MSP]",
+            "email": "dmurphy@assignedmsp.com",
+            "url": "linkedin.com/in/daniel-murphy-it",
+            "about": "I partner with business owners and operations leaders to keep technology reliable—connecting teams with Managed IT, Microsoft 365, BDR, and Security guidance. Expertise: Managed Services · Co-Managed IT · Infrastructure · Security Assessments.",
+            "experience": "Business Development · [Assigned MSP] — Partnering with internal IT teams and executives on co-managed support, licensing cleanup, and IT roadmaps."
           }
         },
         {

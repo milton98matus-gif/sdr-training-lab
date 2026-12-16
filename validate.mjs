@@ -6,8 +6,8 @@ function load(name){const ctx={module:{exports:{}}};vm.runInNewContext(fs.readFi
 const {CASES,ACTIONS,CRITERIA}=load('msp-cases.js');
 const {GLOSSARY}=load('glossary.js');
 for(const name of ['msp-cases.js','msp-app.js','glossary.js','legacy-cases.js'])new vm.Script(fs.readFileSync(new URL('../public/lab/'+name,import.meta.url),'utf8'));
-assert.equal(CASES.length,85);assert.equal(new Set(CASES.map(c=>c.id)).size,85);
-assert.deepEqual(CASES.map(c=>c.number),Array.from({length:85},(_,i)=>i+1));
+assert.equal(CASES.length,90);assert.equal(new Set(CASES.map(c=>c.id)).size,90);
+assert.deepEqual(CASES.map(c=>c.number),Array.from({length:90},(_,i)=>i+1));
 assert.equal(GLOSSARY.length,94);assert.equal(new Set(GLOSSARY.map(t=>t.id)).size,GLOSSARY.length);
 assert.equal(CRITERIA.length,4);assert.equal(CASES.filter(c=>c.followup).length,9);
 const termIds=new Set(GLOSSARY.map(t=>t.id));
@@ -36,4 +36,4 @@ for(const filename of ['msp-cases.js','glossary.js','msp-app.js','index.html']){
  assert(!/app\.hubspot\.com|Call ID \d|Rodrigo|Erik|Wil Vazquez|OSR_QA_Tracker_SAFE/.test(text),'Source-record leak: '+filename);
  assert(!/fetch\s*\(|sendBeacon|XMLHttpRequest/.test(text),'Unexpected external data flow');
 }
-console.log('PASS: 85 unique cases, 9 evolving calls, 94 linked glossary entries, reference scoring, boundary transitions, assets, and source-data isolation.');
+console.log('PASS: 90 unique cases, 9 evolving calls, 94 linked glossary entries, reference scoring, boundary transitions, assets, and source-data isolation.');
