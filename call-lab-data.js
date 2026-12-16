@@ -154,7 +154,162 @@ const CALL_LAB_DATA=(()=>{
    booked_audit:end('Thursday at 10 a.m. Eastern works. Send the invite to my work email.','book','Audit interest converted to discovery.','Prospect agreed to a 15-minute discovery call on Thursday at 10 a.m. Eastern to discuss how a 3rd-party IT audit works, including scope and fees.'),
    nurtured:end('Sounds good, talk to you in July.','nurture','Renewal window captured for nurture.','Recorded September contract renewal and agreed July follow-up window. The SDR turned a “We’re all set” brush-off into a qualified future benchmark.')
   }
- }];
+ }
+ ,{
+  id:'gk-not-interested',number:'05',section:'gatekeeper',title:'“We’re not interested.”',tag:'Gatekeeper · Reflexive brush-off',duration:'1–4 decisions',
+  company:'Beacon Manufacturing',person:'Sam · Front desk',initials:'BM',color:'coral',
+  summary:'A front-desk gatekeeper says “not interested” before you reach the decision maker. Earn a route without pitching reception.',
+  brief:'Fictional 65-person manufacturing plant. The front desk screens incoming vendor calls. You have not yet reached the operations or IT decision maker.',
+  approved:'Do not pitch technical details to a receptionist. Clarify who oversees IT support or vendor reviews, respect firm refusals, and never argue with the front desk.',
+  opening:'Hi, this is Alex calling from an IT services provider. Could you point me to the person who oversees your IT support?',
+  start:'gk_reflex',
+  nodes:{
+   gk_reflex:n('Connect','We’re not interested. We don’t take sales calls here.','Gatekeeper poise',[
+    c('Acknowledge calmly and clarify routing','Totally fair—I’m not looking to pitch you on the phone. Just so I update my notes accurately, who typically oversees your IT vendor relationships?','gk_role','supported','Keeps the tone calm, removes pressure from the receptionist, and asks a simple routing question.'),
+    c('Pitch the receptionist anyway','Wait—before you hang up, we offer 24/7 monitoring, cloud backups, and cybersecurity that saves companies money.','gk_pushback','gap','Delivers an uninvited pitch to someone who does not buy IT services and already gave a brush-off.'),
+    c('Hang up immediately','Okay, sorry to bother you. Bye.','gk_dropped','gap','Accepts a reflexive front-desk brush-off without a polite, low-friction routing check.')]),
+   gk_pushback:n('Recover','I just answer the phones. Please don’t pitch me.','Listening & boundaries',[
+    c('Apologize and ask a simple routing question','My apologies—I shouldn’t have jumped into that. Is there someone specific who handles IT vendor inquiries, or is it handled outside this office?','gk_role','supported','Owns the misstep immediately and asks a clean routing question.'),
+    c('Insist on being transferred','Just put me through to the owner for two minutes.','gk_firm','gap','Pressures the gatekeeper after they asked you to stop pitching.')]),
+   gk_role:n('Discover','That would be Dana, our Operations Manager, but she’s in a production meeting right now.','Gatekeeper routing',[
+    c('Ask for the best route and timing','Got it, I don’t want to interrupt her meeting. Is it better to send Dana a brief intro note first, or try back another afternoon?','gk_route_ok','supported','Respects the decision maker’s time and lets the gatekeeper recommend the preferred path.'),
+    c('Ask for Dana’s personal cell','Do you have her personal cell phone number so I can text her?','gk_firm','gap','Oversteps standard business boundaries with a gatekeeper.')]),
+   gk_route_ok:n('Advance','You can send a short email to dana@beacon-example.com, or try her line on Thursday morning.','Agreement & handoff',[
+    c('Confirm the name, email, and Thursday window','Thank you, Sam—I’ll keep the note brief for Dana and try Thursday morning if I haven’t heard back. Appreciate your help.','gk_routed','supported','Confirms the exact route and window without claiming a booked appointment.'),
+    c('Mark it as a scheduled call','Great, put me down for a meeting with Dana on Thursday morning.','gk_misclassified','gap','Turns a gatekeeper’s suggested callback window into a confirmed meeting.')]),
+   gk_routed:end('You’re welcome. Have a good day.','route','Clean gatekeeper route earned.','Gatekeeper provided Dana (Operations Manager), email route, and Thursday morning callback window. No meeting is booked and no discovery has happened yet.'),
+   gk_misclassified:end('Whoa—Dana didn’t agree to a meeting. I just said you could try calling Thursday.','route','A callback window is not a meeting.','Correct the record: the gatekeeper only shared Dana’s email and a general Thursday morning window. Record as a contact route, never a booked appointment.'),
+   gk_dropped:end('Goodbye.','recycle','Missed a low-friction routing check.','Ending at the first reflexive “not interested” leaves ownership and corporate vs. local decision structure unknown.'),
+   gk_firm:end('We’re not taking vendor calls. Please take us off your list.','exclude','Pressure closed the door.','Pushing past a gatekeeper boundary or asking for personal contact info triggered a firm do-not-call request. Honor the exclusion.')
+  }
+ }
+ ,{
+  id:'gk-already-have',number:'06',section:'gatekeeper',title:'“We already have an IT guy.”',tag:'Gatekeeper · Incumbent screen',duration:'2–4 decisions',
+  company:'Summit Dental Group',person:'Pat · Office coordinator',initials:'SD',color:'olive',
+  summary:'The coordinator screens you out because they already have someone handling IT. Uncover whether it is internal or outsourced without challenging them.',
+  brief:'Fictional 35-person dental group. The office coordinator answers the main line. You do not know whether their “IT guy” is internal staff, a solo break-fix tech, or a contracted MSP.',
+  approved:'Never criticize the current IT person. Ask one respectful question to learn if support is internal or an outside vendor and who reviews that relationship.',
+  opening:'Hi there, Alex calling with an IT services group. Could you tell me who oversees your IT support or vendor relationships?',
+  start:'gk_have_one',
+  nodes:{
+   gk_have_one:n('Connect','We already have an IT guy we’ve used for years, so we’re good.','Gatekeeper discovery',[
+    c('Acknowledge and clarify internal vs. outside','Glad to hear you’re taken care of. Quick question—is your IT person on staff there, or do you work with an outside company?','gk_type','supported','Validates their setup without friction and clarifies the support model in one neutral question.'),
+    c('Challenge the incumbent','One IT guy usually can’t keep up with modern security and cloud tools.','gk_defensive','gap','Criticizes a trusted contact before knowing whether they are internal staff or a partner.'),
+    c('Ask for a 15-minute meeting right away','Even if you have someone, can I book 15 minutes with the practice owner?','gk_defensive','gap','Asks for a meeting before giving any relevant reason or clarifying who handles IT.')]),
+   gk_defensive:n('Recover','He’s been great to us for years. We aren’t looking to replace him.','Listening & boundaries',[
+    c('Reset and clarify your intent','That’s great to hear, and I’m definitely not calling to knock someone who’s taking good care of you. Just for our records, is he on your internal team or an outside provider?','gk_type','supported','De-escalates cleanly and returns to understanding the support model.'),
+    c('Double down on replacement','Everyone thinks their IT guy is great until something breaks.','gk_stop','gap','Argues with the coordinator about a long-standing relationship.')]),
+   gk_type:n('Discover','He’s an outside solo tech who comes in when something breaks, and our Practice Administrator, Lee, handles his invoices.','Gatekeeper routing',[
+    c('Ask to connect with Lee or leave a brief note','Thanks for clarifying. Since Lee manages outside IT vendors, is Lee available for a quick hello, or would a short email introduction be better?','gk_lee_route','supported','Uses the coordinator’s answer to target the actual vendor owner respectfully.'),
+    c('Pitch break-fix vs. MSP to the coordinator','Break-fix is way too reactive—you guys really need a proactive MSP contract.','gk_stop','gap','Delivers a technical sales pitch to the coordinator instead of asking to reach Lee.')]),
+   gk_lee_route:n('Advance','Lee is with a patient scheduling review right now. You can leave your name and number, or email lee@summit-example.com.','Agreement & handoff',[
+    c('Confirm email route and polite follow-up','I’ll send Lee a short note with context and try back early next week if I don’t hear back. Thanks for your help, Pat.','gk_routed','supported','Captures the exact decision-maker route and keeps the interaction helpful and low-friction.'),
+    c('Promise a free IT audit in the message','Tell Lee I have a free IT audit ready whenever they want it.','gk_bad_promise','gap','Promises unapproved free assessment terms through the gatekeeper.')]),
+   gk_routed:end('Sounds good, I’ll let Lee know you’re sending an email.','route','Support model clarified and routed.','Learned the account uses an outside break-fix solo tech and Lee (Practice Administrator) owns vendor invoices. Coordinator provided Lee’s email. Route earned without friction.'),
+   gk_bad_promise:end('Okay, I’ll write down “free audit,” though Lee usually asks about pricing first.','route','Remove unapproved free-audit promises.','You earned Lee’s route, but promising a “free audit” violates verified scope. Correct expectations in your follow-up note—never promise unverified free terms.'),
+   gk_stop:end('We’re not interested. Please don’t call back.','recycle','Pushing the coordinator ended the call.','Criticizing their current IT guy or pitching the coordinator closed off a warm break-fix routing opportunity.')
+  }
+ }
+ ,{
+  id:'gk-leave-message',number:'07',section:'gatekeeper',title:'“I can take a message.”',tag:'Gatekeeper · Message & inbox trap',duration:'2–3 decisions',
+  company:'Harborview Builders',person:'Riley · Reception',initials:'HB',color:'purple',
+  summary:'The gatekeeper offers to take a message or send you to info@. Deliver a crisp, truthful message and avoid inventing callback commitments.',
+  brief:'Fictional 55-person commercial builder. Reception offers to take a message or give you the general info@ inbox. The Controller oversees IT vendor contracts.',
+  approved:'Keep messages under 15 seconds, state your name, company, and one plain reason for calling, and ask for the best direct route or callback window without inventing promises.',
+  opening:'Hi, this is Alex with an IT services provider. Is the person who oversees your IT support available?',
+  start:'gk_msg_offer',
+  nodes:{
+   gk_msg_offer:n('Connect','They’re away from their desk. I can take a message or give you our info@ email.','Gatekeeper poise',[
+    c('Give a crisp message and ask for routing','I’d appreciate that—it’s Alex calling about IT support and vendor planning. Could you share who that message is going to, and whether a direct email or another time works better?','gk_clarify','supported','Gives a clear, truthful 1-sentence reason for calling while politely asking for the owner’s name and best channel.'),
+    c('Use a vague urgency hook','Just tell them it’s urgent regarding their IT account and security compliance.','gk_vague','gap','Uses misleading urgency to trick reception into transferring or escalating a cold call.'),
+    c('Dump a 45-second pitch for the sticky note','Write down that we do 24/7 help desk, Microsoft 365, backups, firewalls, and co-managed IT and can save them 30%.','gk_overloaded','gap','Overloads the receptionist with jargon and an unverified 30% savings claim.')]),
+   gk_vague:n('Recover','Is this an existing support ticket or a billing issue? Who are you trying to reach?','Listening & boundaries',[
+    c('Be transparent and reset','No, not a billing or ticket issue—my apologies if that sounded urgent. I’m calling to introduce our IT services to whoever oversees vendor reviews. Who would that be?','gk_clarify','supported','Corrects the misleading impression immediately and states the real purpose.'),
+    c('Keep being evasive','It’s a private business matter for the owner.','gk_refused','gap','Maintains a deceptive pretext with reception, which destroys trust.')]),
+   gk_overloaded:n('Recover','I can’t write all that down. Just give me a one-line reason and your number.','Gatekeeper poise',[
+    c('Simplify to one clear line and ask who owns it','Fair enough—just “Alex calling to introduce our IT support services.” Who should I address a quick follow-up note to?','gk_clarify','supported','Pivots to a clean one-line message and asks for the decision maker’s name.'),
+    c('Keep reading the feature list','Just put “managed IT and cybersecurity savings.”','gk_refused','gap','Ignores the receptionist’s direct request for a simple, clear message.')]),
+   gk_clarify:n('Advance','It goes to Chris, our Controller. You can email chris@harborview-example.com, or I’ll pass along your message—no promises on when Chris calls back.','Agreement & handoff',[
+    c('Thank Riley, confirm the note, and keep it truthful','Thanks, Riley. I’ll send Chris a brief intro email and leave the ball in their court—no pressure on a callback.','gk_clean_end','supported','Captures the Controller’s name and direct email, respects the “no promise” boundary, and classifies the outcome accurately.'),
+    c('Log it as a scheduled callback','Perfect, I’ll put down that Chris is calling me back tomorrow afternoon.','gk_false_callback','gap','Invents a callback commitment that the receptionist explicitly said she could not promise.')]),
+   gk_clean_end:end('Got it, I’ll pass your note along. Have a good one.','nurture','Clean message & direct email captured.','Left a concise, truthful message with Riley and obtained Chris (Controller) and direct email. No callback was promised; follow up within normal cadence.'),
+   gk_false_callback:end('Hold on—I specifically said I can’t promise when Chris calls back.','nurture','Never invent a callback commitment.','You obtained Chris’s direct email, but logging an unpromised callback corrupts CRM accuracy. Record as a nurture/intro email route only.'),
+   gk_refused:end('We don’t pass along vague vendor messages. Goodbye.','recycle','Trust lost at the front desk.','Using deceptive urgency or refusing to simplify a message caused reception to block the route.')
+  }
+ }
+ ,{
+  id:'gk-what-regarding',number:'08',section:'gatekeeper',title:'“What is this regarding?”',tag:'Gatekeeper · Clear reason & honesty',duration:'2–3 decisions',
+  company:'MedLine Logistics',person:'Casey · Front desk',initials:'ML',color:'teal',
+  summary:'Reception asks what your call is about and whether they are expecting you. Give one clear, honest reason instead of a vague “IT support” label.',
+  brief:'Fictional 40-person medical supply company. You are new to the account and calling cold. The front desk screens every vendor call before transferring.',
+  approved:'Never pretend a cold call is expected or an existing account issue. State your name, your company type, and one plain-English reason for calling so the gatekeeper knows who should take the call.',
+  opening:'Hi there, this is Alex calling from an IT services company. Could you connect me with whoever handles your computer and office technology?',
+  start:'gk_regarding',
+  nodes:{
+   gk_regarding:n('Connect','What is this regarding, and are they expecting your call?','Clear reason & honesty',[
+    c('Be honest and give one concrete reason','No, they aren’t expecting my call—I’m Alex with an IT services firm. I’m calling to learn who oversees your computer support and backup planning for next year. Who usually handles that?','gk_referral','supported','Answers honestly without stalling, and replaces vague “IT support” with a plain reason the receptionist can easily repeat.'),
+    c('Give a vague one-word answer','It’s just about IT support and following up.','gk_vague_reason','gap','Saying “IT support” or “following up” gives the gatekeeper no helpful context and makes it sound like you are hiding a sales call.'),
+    c('Pretend they are expecting you','Yes, I’m following up on their account review with the manager.','gk_fake_expected','gap','Claiming they expect your call when it is a cold call breaks trust the moment reception checks.')]),
+   gk_vague_reason:n('Recover','Okay, what specifically about IT support? Are you one of our current vendors?','Listening & clarity',[
+    c('Clarify honestly in plain English','No, we’re not a current vendor—my mistake for being vague. I’m calling to introduce our IT support team and see who reviews outside computer vendors there.','gk_referral','supported','Fixes the vague opener immediately with plain, honest language that helps reception route you.'),
+    c('Stay vague','I just need to speak with the person in charge of IT for two minutes.','gk_blocked','gap','Refusing to explain why you are calling gives the receptionist no reason to help you.')]),
+   gk_fake_expected:n('Recover','I don’t see you on our vendor list, and nobody told me to expect a call. Who are you trying to reach?','Honesty & trust',[
+    c('Own the mistake and reset','You’re right—this is an introductory call, not a scheduled follow-up. I’m hoping to learn who oversees your IT vendor decisions so I can send a brief introduction.','gk_referral','supported','Corrects the misleading claim right away and asks a simple, respectful routing question.'),
+    c('Double down on the pretext','It’s an urgent business matter—just put me through.','gk_blocked','gap','Pushing a false pretext after getting caught closes the door.')]),
+   gk_referral:n('Discover','Got it. That starts with Devon at our front office, who usually points IT questions to our Operations Director, Quinn. Let me transfer you to Devon, or I can give you Quinn’s email.','Gatekeeper routing',[
+    c('Thank Casey and accept the warm path','Thank you, Casey—I really appreciate the help. If you can transfer me to Devon, I’ll keep it brief, and having Quinn’s email as a backup would be great too.','gk_routed','supported','Follows the real contact chain without skipping steps, and secures a backup email in case Devon is unavailable.'),
+    c('Demand the Operations Director directly','Skip Devon—just give me Quinn’s direct cell number so I don’t waste time.','gk_blocked','gap','Rejects the helpful path the receptionist just offered and asks for personal contact info.')]),
+   gk_routed:end('Sure thing, transferring you to Devon now—and Quinn’s email is quinn@medline-example.com just in case.','route','Clear reason earned a warm transfer.','Being honest and giving a plain-English reason helped the receptionist route you to Devon with Quinn’s email as backup. Follow the referral chain step by step.'),
+   gk_blocked:end('We don’t transfer calls without a clear reason. Goodbye.','recycle','Vague or misleading answers stop the call.','If the receptionist cannot explain why you are calling—or catches a false pretext—they will block the transfer. Always keep your reason simple, specific, and true.')
+  }
+ }
+ ,{
+  id:'gk-in-meeting',number:'09',section:'gatekeeper',title:'“They’re in a meeting.”',tag:'Gatekeeper · Adapt to the clue',duration:'1–3 decisions',
+  company:'Oakridge Accounting',person:'Taylor · Reception',initials:'OA',color:'olive',
+  summary:'The decision maker is in meetings and reception says they do not transfer to voicemail. Adapt your next question instead of reciting your script.',
+  brief:'Fictional 50-person accounting office. You are calling to reach Morgan, who oversees office IT. Reception says Morgan is busy and voicemail is not an option.',
+  approved:'When a gatekeeper tells you the contact is unavailable, do not read your pitch script or ask reception about IT contracts. Ask one short question to learn the best callback time or who else coordinates.',
+  opening:'Hi, this is Alex calling from an IT services provider. Is Morgan available for a quick hello?',
+  start:'gk_busy',
+  nodes:{
+   gk_busy:n('Connect','Morgan is in meetings all morning, and we don’t transfer cold calls to voicemail.','Adapting to clues',[
+    c('Ask for the best time to call back','Got it, thanks. Is there a better time to reach Morgan directly, or someone else who helps coordinate vendor schedules?','gk_window','supported','Uses the receptionist’s exact clue and asks one simple question that helps your next call succeed.'),
+    c('Follow your script and ask about contracts','No problem—while I have you, are you guys currently in a contract with an IT provider?','gk_wrong_person','gap','Reads a discovery question to a receptionist who only manages the phones instead of asking when Morgan is free.'),
+    c('Give up right away','Okay, thanks anyway. Bye.','gk_missed','gap','Ends the call politely without learning when to try again, so your next call starts from zero.')]),
+   gk_wrong_person:n('Recover','I just answer the front desk—I don’t handle IT contracts at all.','Listening & adapting',[
+    c('Pivot to what reception actually knows','Fair enough, my apologies! Do you know what days or times Morgan is usually easier to catch at their desk?','gk_window','supported','Stops pitching the front desk and asks a question the receptionist can actually answer.'),
+    c('Keep asking about their setup','Do you at least know if your computers are supported by an outside company?','gk_firm_stop','gap','Keeps quizzing reception after they told you they do not handle IT.')]),
+   gk_window:n('Discover','Morgan usually takes outside calls on Tuesday afternoons between 2 and 4 p.m. Our Office Admin, Pat, also helps manage Morgan’s calendar.','Gatekeeper routing',[
+    c('Confirm the window and log it accurately','That’s super helpful—thank you, Taylor. I’ll try Morgan on Tuesday afternoon, and I won’t mark this as any kind of refusal since Morgan was just in a meeting.','gk_success','supported','Captures the exact Tuesday 2–4 p.m. window and remembers a key rule: reception saying someone is busy is NOT the decision maker saying “not interested.”'),
+    c('Log it as “Decision maker not interested”','Got it, sounds like Morgan doesn’t want to talk. I’ll close the account out.','gk_mislogged','gap','Confuses “busy in a meeting” with a refusal from the decision maker.')]),
+   gk_success:end('You’re welcome! Have a great rest of your day.','route','Useful callback window earned.','Learned Morgan takes outside calls Tuesdays 2–4 p.m. and Pat (Office Admin) helps with scheduling. Remember: Morgan has not refused—only reception said they were busy.'),
+   gk_mislogged:end('Oh, Morgan didn’t say no—they’re just tied up in meetings this morning.','route','Separate “busy” from “not interested.”','In QA, never attribute a gatekeeper screen or busy schedule to the decision maker. Log the Tuesday 2–4 p.m. window as a route for your next attempt.'),
+   gk_missed:end('Goodbye.','recycle','Left without a callback clue.','Being polite is good, but hanging up without asking “Is there a better time to reach them?” means your next call starts completely blind.'),
+   gk_firm_stop:end('Please don’t ask me about our systems. Have a good day.','recycle','Do not quiz reception on IT contracts.','Front-desk staff rarely know vendor contracts. Stick to questions they can answer: best time to call, who handles scheduling, or best email.')
+  }
+ }
+ ,{
+  id:'gk-send-email',number:'10',section:'gatekeeper',title:'“Just send an email.”',tag:'Gatekeeper · Confirming next steps',duration:'1–2 decisions',
+  company:'Crestview Construction',person:'Jordan · Front desk',initials:'CC',color:'amber',
+  summary:'Reception tells you to “just send an email.” Do not just say “sure, thank you” and hang up—verify who it goes to and a clear next step.',
+  brief:'Fictional 70-person construction company. Reception wants to brush off the call quickly by telling you to send an email.',
+  approved:'When told “just send an email,” never accept it blindly without a person’s name. Confirm who should read it, keep the topic specific, and ask if a brief follow-up check-in is welcome.',
+  opening:'Hi, this is Alex with an IT services group. I’m hoping to reach the person who oversees your office technology and vendor contracts.',
+  start:'gk_email_brush',
+  nodes:{
+   gk_email_brush:n('Connect','They’re really busy right now. Just send an email and we’ll look at it if we need anything.','Closing with purpose',[
+    c('Confirm the person, topic, and follow-up','Happy to do that. Just so it doesn’t get lost, who should I address it to, and is it okay if I check back briefly next Tuesday morning to make sure they saw it?','gk_details','supported','Turns a vague brush-off into a real action: confirms the decision maker’s name, keeps the email targeted, and asks permission for a follow-up.'),
+    c('Say “Sure, thank you” and hang up','Sure, thank you! Have a great day.','gk_dead_end','gap','Accepts “send an email” without even getting an email address or a name, leaving no real way to follow up.'),
+    c('Send it to info@ without asking','I’ll just send it to your info@ address on the website then.','gk_dead_end','gap','Sending a cold email to a generic info@ inbox without a recipient name rarely reaches the decision maker.')]),
+   gk_details:n('Discover','Send it to Sam Rivera, our Controller, at sam@crestview-example.com. Put “IT support” in the subject. Just don’t call again until next week—Sam is swamped with payroll until Monday.','Listening & boundaries',[
+    c('Confirm the details and honor the Tuesday limit','Got it—I’ll email Sam Rivera about IT support and vendor planning, and I won’t call until Tuesday afternoon. Thanks for steering me right, Jordan.','gk_clean_email','supported','Confirms Sam’s exact name, email, and the “no calls until Tuesday” boundary, giving you a concrete reason to follow up next week.'),
+    c('Ignore the payroll boundary and call Friday','Thanks! I’ll send it today and call Sam tomorrow afternoon to follow up.','gk_boundary_broken','gap','Ignores the exact timing boundary Jordan just gave you.')]),
+   gk_clean_email:end('Sounds good, Sam usually checks vendor emails on Tuesdays.','nurture','Email route + follow-up window confirmed.','Confirmed Sam Rivera (Controller), direct email sam@crestview-example.com, and permission to follow up Tuesday afternoon after payroll. Much stronger than a blind “Sure, thank you.”'),
+   gk_boundary_broken:end('Please don’t call tomorrow—Sam won’t pick up during payroll anyway. Wait until Tuesday or just stick to email.','nurture','Respect the timing boundary you earned.','You got Sam’s name and email, but calling during payroll wastes the goodwill you built. Follow the agreed Tuesday window.'),
+   gk_dead_end:end('Okay, bye.','close','Email brush-off became a dead end.','Saying “Sure, thank you” without asking who reads the email or when to check back leaves you with zero useful information for the next attempt.')
+  }
+ }
+ ];
  // Vary answer placement; the recommended response is not always the first card.
  for(const call of calls)for(const [id,node]of Object.entries(call.nodes))if(!node.end){
   const shift=[...call.id+id].reduce((sum,ch)=>sum+ch.charCodeAt(0),0)%node.options.length;
